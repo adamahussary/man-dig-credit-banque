@@ -1,93 +1,58 @@
 # XGboost
 
+Ce projet entre dans le cadre de notre cours d'apprentissage (non) supervisé au sein de l'Université de Reims Champagne-Adrenne. 
+L'objectif de ce projet est d'étudier XGBoost. Comprendre sa finalité, son champ d'application, la théorie mathématique sous-jacente puis l'implémenter sous R (dans notre cas) sur un cas d'usage. 
 
+*This project as carried out as part of our course on (un)supervised learning at the University of Reims.*
+*The objective of this project is to study XGBoost, to understand its purpose, its range of application, the underlying mathematical theory, and then to implement it in R on a real-world use case.*
 
-## Getting started
+## XGBoost et séries temporelles / *XGBoost and time series*
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab-mi.univ-reims.fr/gril0010/xgboost.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-* [Set up project integrations](https://gitlab-mi.univ-reims.fr/gril0010/xgboost/-/settings/integrations)
-
-## Collaborate with your team
-
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
 
 ## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+XGBoost est une méthode d'apprentissage supervisé basé sur les arbres de décision. Ce dépôt git contient un rapport explicatif de cette méthode ainsi qu'une application aux séries temporelles. 
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+*XGBoost is a supervised learning method based on decision trees. This repository contains a explanatory report of this method and an application to time series.*
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## Illusatration / *Visuals*
+![Exemple d'arbre de décision / Example of decision tree](figure/Exemple.png)
+**Titre / Title** : Exemple d'arbre de décision / *Example of decision tree*  
+**Source** : G. James, D. Witten, T. Hastie, R. Tibshirani, « An Introduction to Statistical Learning
+with Applications in R ». p304-305. Edition Springer, 2017. https://www.statlearning.com/ 
+**Cohorte / Cohort** : Jeu de données / *Database* Hiters  
+**Lecture / Reading** : À droite un exemple de division, à gauche l'arbre correspondant / *Right: an example of division, left: the corresponding tree*  
+
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+Ouvrir un terminal de commande et taper les instructions suivantes / *Run the following commands in a terminal* :
+`cd existing_repo`
+`git remote add origin https://gitlab-mi.univ-reims.fr/gril0010/xgboost.git`
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## Utilisation / *Usage*  
+Créer une fonction pour des séries simples et expliquer comment l'utiliser dans cette partie ?
+*Create a function for simple series and explain how to use it, here?* 
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+## Feuille de route / *Roadmap*
+*1. Identifier la finalité de la méthode/l’algorithme, son champ d’application et la/le situer dans la zoologie des méthodes/algorithmes d’apprentissage ;  
+2. Décrire les mécanismes mathématiques mis à l’œuvre. S’agit-il d’un algorithme « géométrique » où l’essentiel de la méthodologie repose sur les distances entre observations ? Y a-t-il des hypothèses d’ordre probabiliste faites sur les données d’apprentissage ? Quelle est la fonction « objectif » ou celle d’évaluation d’une solution ? Quelle stratégie est mise en place pour optimiser le critère correspondant ? Etc  ;  
+3. Implémenter la méthode/l’algorithme ou trouver une implémentation existante sous R ou python ;  
+4. Illustrer le fonctionnement et le comportement de cette méthode/cet algorithme sur des cas d’usage. La/le comparer, selon des critères adéquats, à d’autres algorithmes/méthodes dont la finalité est similaire. 
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+1. *Identify the algorithm purpose* ;  
+2. *Describe the mathematical mecanisms* ;  
+3. *Implement in R* ;  
+4. *Application to time series*
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+## Auteurs / *Authors* 
+Ce projet a été réalisé par / *this project was carried out by* :
+GRILO Cassandre,
+SABASHVILI Rezi,
+BA Adama
 
-## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## Statut du projet / *Project status*
+Ce projet commencé en janvier 2026, prendra fin le 20 février et est donc actuellement en cours de réalisation.
+*In progress: January – February 20, 2026.* 
