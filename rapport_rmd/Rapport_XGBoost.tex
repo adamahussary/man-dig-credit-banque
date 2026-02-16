@@ -1,0 +1,533 @@
+\documentclass[french,]{compterendu}
+\usepackage{lmodern}
+\usepackage{amssymb,amsmath}
+\usepackage{ifxetex,ifluatex}
+\usepackage{fixltx2e} % provides \textsubscript
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\else % if luatex or xelatex
+  \ifxetex
+    \usepackage{mathspec}
+  \else
+    \usepackage{fontspec}
+  \fi
+  \defaultfontfeatures{Ligatures=TeX,Scale=MatchLowercase}
+\fi
+% use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+% use microtype if available
+\IfFileExists{microtype.sty}{%
+\usepackage{microtype}
+\UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage[left=2cm,right=2cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{hyperref}
+\hypersetup{unicode=true,
+            pdftitle={Les suites d'arbres de décision appliquées aux séries temporelles},
+            pdfauthor={GRILO Cassandre; SABASHVILI Rezi; BA Adama},
+            pdfkeywords={XGBoost; Série Temporelle; Apprentissage supervisé},
+            pdfborder={0 0 0},
+            breaklinks=true}
+\urlstyle{same}  % don't use monospace font for urls
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+  \usepackage[shorthands=off,main=french]{babel}
+\else
+  \usepackage{csquotes}
+  \usepackage{polyglossia}
+  \setmainlanguage[]{}
+\fi
+\usepackage[style=alphabetic]{biblatex}
+
+\addbibresource{biblio-xgboost.bib}
+% Adding environment CSLReferences for compatibility with pandoc >= 2.8
+% BEGIN
+
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-ident, #2 entry spacing
+ {% don't indent paragraphs
+  \setlength{\parindent}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1 \everypar{\setlength{\hangindent}{\cslhangindent}}\ignorespaces\fi
+  % set entry spacing
+  \ifnum #2 > 0
+  \setlength{\parskip}{#2\baselineskip}
+  \fi
+ }%
+ {}
+\usepackage{calc} % for \widthof, \maxof
+\newcommand{\CSLBlock}[1]{#1\hfill\break}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\maxof{\widthof{#1}}{\csllabelwidth}}{#1}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth}{#1}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+% END
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs}
+\IfFileExists{parskip.sty}{%
+\usepackage{parskip}
+}{% else
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+}
+\setlength{\emergencystretch}{3em}  % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+% Redefines (sub)paragraphs to behave more like sections
+\ifx\paragraph\undefined\else
+\let\oldparagraph\paragraph
+\renewcommand{\paragraph}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+\let\oldsubparagraph\subparagraph
+\renewcommand{\subparagraph}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+
+%%% Use protect on footnotes to avoid problems with footnotes in titles
+\let\rmarkdownfootnote\footnote%
+\def\footnote{\protect\rmarkdownfootnote}
+
+
+
+%Mise en page
+%\usepackage[left=2cm,right=2cm,top=2cm,bottom=2.5cm]{geometry}
+%\usepackage{lastpage} %Pour numérotaion des pages
+\usepackage{eso-pic} %pour l'image de fond de la page de garde
+\usepackage{enumitem} %Pour personnaliser les listes à puces
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{amsthm}
+%\usepackage{thmtools}
+
+\usepackage[figure,table]{totalcount} % Pour avoir les nombres de figures, tables et théoremes
+\usepackage{totcount} % Pour compter le nombre de références
+
+%Gestion des tableaux
+\usepackage{multirow}
+\usepackage{float}
+\floatplacement{table}{H}
+\floatplacement{figure}{ht!}
+
+%Divers
+\usepackage{ifthen} %Gestion des instructions conditionnelles
+
+% % Gestion de la bibliographie
+% \usepackage[sorting=none, backend=biber]{biblatex}
+% \addbibresource{biblio_cr-urca.bib}
+
+\widowpenalty=10000
+\clubpenalty=10000
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Defining new counters %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% Compteur des références
+\newtotcounter{citenum} %From the package documentation
+\def\oldbibitem{} \let\oldbibitem=\bibitem
+\def\bibitem{\stepcounter{citenum}\oldbibitem}
+
+
+
+
+\regtotcounter{figure}
+\regtotcounter{table}
+\regtotcounter{theorem}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Configuration des messages de type badbox %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\widowpenalty=10000
+\clubpenalty=10000
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Theorem environemments %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\theoremstyle{urcastyle}
+\newtheorem{theorem}{Théorème}
+\newtheorem{lemma}{Lemme}
+\newtheorem{corollary}{Corollaire}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Définition}
+\newtheorem{example}{Exemple}
+
+\theoremstyle{remark}
+%\newtheorem*{proof}{Démonstration}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Désignation des variables de la classe %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Processing title
+  \newcommand{\titlehead}{Les suites d'arbres de décision appliquées aux séries temporelles}
+  \title{Les suites d'arbres de décision appliquées aux séries temporelles}
+    % Processing authors
+  \newcounter{nbaut}
+  \setcounter{nbaut}{3} % Nombre d'auteurs
+  \author{GRILO Cassandre \\ SABASHVILI Rezi \\ BA Adama}
+      \date{16 February 2026}
+
+ \resume{Ce projet explore l'application du boosting aux séries temporelles \newline L'étude comprend une revue bibliographique sur l'histoire et le fonctionnement de l'algorithme, une partie théorique détaillant les principes mathématiques sous-jacents, ainsi qu'une mise en œuvre pratique sous R.}
+ \keywords{XGBoost, Série Temporelle, Apprentissage supervisé.}
+
+ \gitrepo{\url{https://gitlab-mi.univ-reims.fr/gril0010/xgboost}}
+ \database{\url{https://data.gouv.fr}}
+
+
+ \coefficient{3\up{ème} note de contrôle continu intégral}
+
+\usepackage{csquotes}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabu}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
+
+  \email{\href{mailto:cassandre.grilo@tudiant.univ-reims.fr}{\nolinkurl{cassandre.grilo@tudiant.univ-reims.fr}} \\ \href{mailto:rezi.sabashvili@etudiant.univ-reims.fr}{\nolinkurl{rezi.sabashvili@etudiant.univ-reims.fr}} \\ \href{mailto:adama.ndiaye@etudiant.univ-reims.fr}{\nolinkurl{adama.ndiaye@etudiant.univ-reims.fr}}}
+%\email{\href{mailto:cassandre.grilo@tudiant.univ-reims.fr}{\nolinkurl{cassandre.grilo@tudiant.univ-reims.fr}}\href{mailto:rezi.sabashvili@etudiant.univ-reims.fr}{\nolinkurl{rezi.sabashvili@etudiant.univ-reims.fr}}\href{mailto:adama.ndiaye@etudiant.univ-reims.fr}{\nolinkurl{adama.ndiaye@etudiant.univ-reims.fr}}}
+\logouniv{logo_URCA.pdf}
+\logoufr{logoSEN.pdf}
+\date{16 February 2026}
+\diplome{Master Statistique pour l'Évaluation et la Prévision, 2\up{ème} année}
+\anac{2025-2026}
+\module{Apprentissage non supervisé}
+\enseig{Philippe Regnault et Frédéric Blanchard}
+\evaluation{Projet}
+
+%% Passage des compteurs à la classe pour maketitle.
+\totfig{\total{figure}}
+\tottab{\total{table}}
+\totref{\total{citenum}}
+\tottheo{\total{theorem}}
+
+%%%%%%%%%%%%%%%%%%%
+%% Mise en forme %%
+%%%%%%%%%%%%%%%%%%%
+
+
+%Formatage en-têtes et pieds de pages
+\pagestyle{fancy}
+\fancyhead[L]{\small \titlehead}
+%\fancyhead[C]{\small \textcolor{urcabrown}{\titlehead}}
+\fancyhead[R]{}
+\fancyfoot[l]{\small \ifnum \value{nbaut}=1 {GRILO Cassandre} \else {GRILO Cassandre \textit{et al.}}\fi}
+\fancyfoot[C]{\small \it \theeval \ \themodule \ -- \theanac}
+\fancyfoot[R]{\small \thepage\ / \pageref{LastPage}}
+% \renewcommand{\headrule}{\hbox to\headwidth{%
+%     \color{urcabrown}\leaders\hrule height \headrulewidth\hfill}}
+% \renewcommand{\footrule}{\hbox to\headwidth{%
+%     \color{urcabrown}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+
+\fancypagestyle{plain}{%
+\fancyhf{} % clear all header and footer fields
+\fancyfoot[C]{\small \thepage\ / \pageref{LastPage}} % except the center
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}}
+
+\AtEndDocument{\thispagestyle{plain}}
+% Pandoc header
+  \usepackage{csquotes}
+  \usepackage{booktabs}
+  \usepackage{longtable}
+  \usepackage{array}
+  \usepackage{multirow}
+  \usepackage{wrapfig}
+  \usepackage{float}
+  \usepackage{colortbl}
+  \usepackage{pdflscape}
+  \usepackage{tabu}
+  \usepackage{threeparttable}
+  \usepackage{threeparttablex}
+  \usepackage[normalem]{ulem}
+  \usepackage{makecell}
+  \usepackage{xcolor}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%
+%% Début du document %%
+%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+\AddToShipoutPictureBG*{\includegraphics[width=\paperwidth,height=\paperheight]{fond_a4_sen_3.pdf}}
+
+% \theoremstyle{urca}
+\newtheorem{lemme}{Lemme}[section]
+\newtheorem{theoreme}{Théorème}[section]
+% \newtheorem{proposition}{Proposition}[section]
+% \newtheorem{definition}{Définition}[section]
+\newtheorem{corollaire}{Corollaire}[section]
+\newtheorem{propriete}{Propriété}[section]
+\newtheorem{proprietes}{Propriétés}[section]
+
+
+
+\maketitle
+
+% \pagebreak
+% 
+% % \begin{abstract}
+% Ce projet explore l'application du boosting aux séries temporelles \newline L'étude comprend une revue bibliographique sur l'histoire et le fonctionnement de l'algorithme, une partie théorique détaillant les principes mathématiques sous-jacents, ainsi qu'une mise en œuvre pratique sous R.
+% \end{abstract}
+% 
+
+% \vspace{1cm}
+% 
+% Test afficher le nombre de citations : \total{citenum}
+
+
+  {
+  \hypersetup{linkcolor=black}
+  \setcounter{tocdepth}{2}
+  \tableofcontents
+  }
+
+\pagebreak
+\normalsize
+
+
+
+\hypertarget{introduction}{%
+\section{Introduction}\label{introduction}}
+
+Le boosting est une méthode d'apprentissage supervisé basée sur les arbres de décision. Cette méthode permet de résoudre des problèmes de classification ou de regression dans différents domaines, nous nous interessons ici à son application dans les séries temporelles. En effet, le boosting permet de prendre en compte des variables explicatives supplémentaires ainsi que de capturer des relations non linéaires, ce qui est difficile à faire avec des méthodes classiques.
+Dans la suite de ce projet nous commencerons par une partie bibliographique de l'histoire de l'algorithme, sa finalité, son champ d'application puis nous verrons son fonctionnement plus en précision avec une partie de théorie mathématique. Enfin nous implémenterons le boosting sous R et nous illustrerons son fonctionnement sur une série temporelle choisie.
+
+\hypertarget{revue-de-littuxe9rature}{%
+\section{Revue de littérature}\label{revue-de-littuxe9rature}}
+
+\hypertarget{cadre-thuxe9orique}{%
+\section{Cadre théorique}\label{cadre-thuxe9orique}}
+
+Dans cette partie, nous amenons les outils théoriques de compréhension de la méthode XGBoost. On commencera par comprendre ce qu'est un arbre de décision, comment ça fonctionne et quels sont ses limites, nous verrons ensuite comment l'algorithme du boosting est construit à partir de ces même arbres. Enfin, un paragraphe consacré aux séries temporelles viendra conclure cette partie.
+
+\hypertarget{arbre-de-duxe9cision}{%
+\subsection{Arbre de décision}\label{arbre-de-duxe9cision}}
+
+Dans ce premier paragraphe, nous expliquons les bases mathématiques des arbres de décision, un exemple d'arbre de décision est présenté en fin de paragraphe, à la Figure \ref{fig:exemple}. Ce paragraphe se base sur les références \textcite{regnault_arbre_decision} et \textcite{springer2017}.
+Un arbre de décision est une classe de méthodes d'apprentissage supervisé applicable à des problèmes de régression ou de classification selon la nature, respectivement quantitative ou qualitative, de la variable à prédire.
+Le processus consiste en la découpe de l'espace de prédiction en rectangles (c'est-à-dire, selon un axe à la fois), en sous-ensembles d'individus avec un comportement homogène de la variable cible.
+Lorsque la variable cible est quantitative\footnote{Lorsque la variable cible est qualitative, les découpes successives s'effectuent selon différents critères de découpage, comme l'indice de Gini ou encore l'entrope de Shannon, que nous n'exposerons pas ici. Le résultat obtenu correspond à l'occurrence la plus présente dans la région déterminée.}, comme dans les séries temporelles, les découpes successives s'effectuent en fonction de l'erreur quadratique, que l'on cherche à réduire le plus possible et qui est définie comme suit :
+
+Soit \(X_n = (X_1^n, \dots, X_p^n,Y^n)\), une suite d'observation de \(p+1\) variables dont on cherche à expliquer la dernière en fonction des \(p\) autres, id est \(Y\) en fonction de \(X_1,\dots,X_p\) et soit \(R_1,\dots,R_J\), une partition de l'espace de prévision. L'erreur quadratique s'écrit : \(EQ(R_1,\dots,R_J) = \sum_{j=1}^J\sum_{i\in R_j}(y_i-\hat y_j)^2\)
+
+Une fois l'ensemble des découpes effectué, le modèle construit est appelé arbre de décision et permer de prédire la valeur de la variable cible.
+
+Dans le cas d'une prévision quantitiative, le résultat obtenu correpsond à la moyenne de la variable exogène de la région déterminée.
+
+Mathématiquement, pour \(X = (X_1,\dots,X_p)\), le vecteur des variables explicatives, on écrit l'abre de décision \(f\) comme suit : \[f(X)= \sum_{m=1}^Mc_m.1_{(X\in R_m)} \] où \(M\) est le nombre total de régions \(R\) et \(c_m\) la moyenne des observations de la variable \(Y\) sur le jeu d'entrainement dans la région \(R_m\).
+
+Il est important de ne pas trop découper l'espace pour éviter le surapprentissage. Pour cela, on définit des critères d'arrêt tels que le nombre minimum d'individus dans une région avant et après un découpage, le taux de décroissance de l'erreur ou encore le nombre total de régions (on parle de profondeur de l'arbre).
+L'arbre est créé sur un jeu d'apprentissage et testé sur un jeu de données de validation selon l'algorithme suivant :
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Initialisation : partition de l’espace de prédiction P = R1,…, RJ}
+\NormalTok{Tant que les critères d’arrêt ne sont pas satisfaits :}
+\NormalTok{  Trouver R dans R, k dans \{1,…,p\} et x réel qui minimisent}
+\NormalTok{  EQ(P\textbackslash{}\{R\} union \{R inter (Xk\textgreater{}= x)\} union \{R inter (X\_k \textless{} x)\})}
+\NormalTok{  P = P\textbackslash{}\{R\} union \{R inter (Xk\textgreater{}= x)\} union \{R inter (X\_k \textless{} x)\}}
+\NormalTok{Fin tant que}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Algorithme 1:} Définition d'un arbre de décision.\\
+\textbf{Source :} \textcite{regnault_arbre_decision}\\
+\textbf{Lecture :} Algorithme qui partitionne l'espace de départ selon l'erreur quadratique.
+
+\begin{figure}[ht!]
+
+{\centering \includegraphics[width=1\linewidth]{../figures/exemple} 
+
+}
+
+\caption{Exemple d'arbre de prédiction}\label{fig:exemple}
+\end{figure}
+
+\textbf{Source :} \textcite{springer2017} p304-305\\
+\textbf{Cohorte :} Jeu de donnnées Hitters.\\
+\textbf{Lecture :} À droite un exemple de division, à gauche l'arbre correspondant.
+
+L'interprétation des arbres de décision est facile, ils permettent de gérer les valeurs manquantes, et prennent en charge les variables qualitatives aussi bien que quantitative de façon plutôt efficace (si tant est qu'on les élague\footnote{Un arbre trop profond est sur-adapté aux données, son biais est faible mais sa variance est très élevée, il vaut donc mieux se cantonner aux arbres plus petits. Pour éviter de perdre certaines coupures qui pourraient arriver tardivement, on fait grandir l'arbre jusqu'à ce qu'il soit très grand puis on l'élague pour récupérer le sous-arbre le plus efficace.}), leur prédiction est rarement optimum et ils ont une trop grande variabilité (un petit changement dans la base d'apprentissage peut aboutir à un arbre totalement différent).
+C'est pourquoi ils sont rarement utilisés en l'état. Le boosting est l'une des méthodes visant à palier ces inconvénients.
+
+\hypertarget{boosting}{%
+\subsection{Boosting}\label{boosting}}
+
+Ce paragraphe sera consacré à la méthode du Boosting et son fondement mathématique, il prend appui sur les références \textcite{regnault_bagging_boosting}, \textcite{hastie_elements_2001}, \textcite{springer2017}, \textcite{belaidi_xgboost} et \textcite{robert_bagging}.
+Le boosting consiste à construire une suite d'arbres de décision. Les arbres sont construits les uns après les autres (séquentiellement) à partir des erreurs de l'arbre précédent. Les arbres sont construits à partir d'une sous-division des données que l'on appelle ensemble d'entrainement. Le modèle est ensuite testée sur les données restantes : l'ensemble de validation.
+Le premier arbre est construit selon la méthode présentée dans le paragraphe précédent, on s'intéresse ensuite aux erreurs de prédiciton de cet arbre afin de se concentrer sur leur prédiction. Ainsi, la suite d'arbres est construite à partir des résidus pour affiner son effic\&cité comme illustré par l'Algorithme 2 et la Figure \ref{fig:exempleboost}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Initialisation : }
+\NormalTok{ f(x) = 0}
+\NormalTok{ ri = yi pour tout i du jeu d’entraînement}
+\NormalTok{Pour b = 1,…, B :}
+\NormalTok{  Construire un arbre fb sur (X, r) selon l’algorithme 1}
+\NormalTok{  f(x) = f(x) + n.fb(x)}
+\NormalTok{  r = r {-} n.fb(x)}
+\NormalTok{Fin Pour}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Algorithme 2 :} Fonctionnement du boosting.\\
+\textbf{Source :} \textcite{springer2017}
+
+\begin{figure}[ht!]
+
+{\centering \includegraphics[width=0.5\linewidth]{../figures/exempleboosting} 
+
+}
+
+\caption{Fonctionnement du boosting}\label{fig:exempleboost}
+\end{figure}
+
+\textbf{Source :} \textcite{robert_bagging}\\
+\textbf{Lecture :} Schématisation de l'algorithme.
+
+Mathématiquement, cela revient à écrire le boosting sous la forme \(\hat f(x) = \sum_{b=1}^B\eta.\hat f_b(x)\) où \(x\) est le vecteur des variables explicatives, \(\eta\) est le taux d'apprentissage, \(\hat f(x)\) l'arbre de décision à l'itération \(b\) et \(B\) le nombre d'arbres.
+
+\hypertarget{suxe9ries-temporelles}{%
+\subsection{Séries temporelles}\label{suxe9ries-temporelles}}
+
+Étant donnée l'application de cette méthode aux séries temporelles, nous avons pensé bon de faire un paragraphe introductif à ce genre de données. Ce paragraphe s'appuie sur les références \textcite{maes_series_temporelles} et \textcite{brockwell_davis_1996}.
+Une série temporelle est une suite de données quantitatives indicée par le temps, discrète \(x_1, \dots, x_T\) ou continue \((x_t), t \in \mathbb R\). Ces valeurs sont des réalisations de ce qu'on appelle un processus stochastique c'est-à-dire une suite de variables aléatoire \(\{X_t,t\in T\}\). Le processus est dit discret si \(\{X_t,t\subseteq \mathbb Z\}\) et continu si \(\{X_t,t\subseteq \mathbb R\}\).
+Les séries temporelles sont présentes dans de nombreux domaines qu'ils soient financiers ou démographiques, tout ce qui touche à l'évolution temporelle d'une entité peut être modélisée par une série chronologique.
+Les séries temporelles peuvent être définies selon trois principales composantes :
+
+\begin{itemize}
+\tightlist
+\item
+  La tendance \(m_t\) qui représente l'évolution à long terme de la série (croissance, baisse)
+\item
+  La saisonnalité \(T_t\) qui représente l'évolution périodique de la série à court et moyen terme (pic de ventes de roses à la Saint-Valentin par exemple, périodicité annuelle)
+\item
+  La composante conjoncturelle \(U_t\) qui représente les variations aléatoires.
+\end{itemize}
+
+On obtient donc des séries temporelles de la forme \(X_t = m_t + S_t + Ut\) (modèle additif) ou encore \(X_t = m_t\times S_t\times U_t\) (modèle multiplicatif).
+Toutes les séries n'ont pas de tendances ou de saisonnalité et sont usuellement traitées pour se ramener au cas stationnaire, comprenez série dont la moyenne et la variance sont constantes dans le temps. Elles sont ensuite approchées par des modèles de moyennes mobiles (MA), autoregressif (AR) ou une combinaison des deux (ARMA,ARIMA,SARIMA) etc.
+ARIMA et SARIMA restent des modèles linéaires qui capturent la dépendance temporelle et la saisonnalité, mais ils ne gèrent pas facilement des variables explicatives multiples ou des relations non linéaires, contrairement au boosting.
+
+Bien qu'appliable dans de nombreuses situations, le boosting ne permet pas de de gérer les séries temporelles sans pré-traitement. Il est nécessaire d'adapter les données en construisant de noouvelles variables explicatives à partir des valeurs passées, communément appelées retard (ou lag).
+Pour déterminer les retars les plus pertinents à ajouter, on utilise la fonction d'autocorrélation (ACF) définie par : \[\rho_X(h) = \frac{\gamma _X(h)}{\gamma _X(0)} = Cor(X_{t+h},X_t) \] où \(\gamma_X(h) = Cov(X_{t+h},X_t)\).
+Cette fonction permet de mesurer la corrélation entre le série et elle-même.
+En plus des retards, des variables explicatives telles que le mois ou l'année peuvent aussi être ajoutées.
+
+\hypertarget{impluxe9mentation-sous-r}{%
+\section{Implémentation sous R}\label{impluxe9mentation-sous-r}}
+
+\hypertarget{fonctions-xgboost-et-paramuxe8tres}{%
+\subsection{Fonctions XGBoost et paramètres}\label{fonctions-xgboost-et-paramuxe8tres}}
+
+Le modèle XGBoost (comprenez Extreme Gradient Boosting) est un algorithme utilisant la méthode du boosting. Il y a plusieurs hyper-paramètres à sélectionner, présenté dans le Tableau \ref{tab:tableau1}
+
+\begin{table}[!h]
+\centering
+\caption{\label{tab:tableau1}Paramètres des arbres de décision et du boosting}
+\centering
+\begin{tabular}[t]{lll}
+\toprule
+ & max\_depth & Profondeur maximale d’un arbre\\
+Paramètres & min\_child\_weight & Nombre minimum d’individus dans les régions\\
+des arbres & gamma / min\_split\_rate & Gain minimal accepté pour ajouter une nouvelle branche\\
+de décision & colsample\_bytree & Pourcentage de variables à utiliser pour chaque arbre\\
+ & booster & Pourcentage des observations à utiliser pour chaque arbre\\
+\addlinespace
+ & eta / learning\_rate & Taux d’apprentissage\\
+Paramètres & objective & Fonction de perte à minimiser\\
+du boosting & eval\_metric & Métrique pour évaluer la performance du modèle\\
+ & nrounds & Nombre d’arbres successifs\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Lecture :} Présentation des hyper-paramètres séparés selon leur utilisation pour les arbres/ le boosting.
+
+\hypertarget{illustration-sur-un-cas-ruxe9el}{%
+\subsection{Illustration sur un cas réel}\label{illustration-sur-un-cas-ruxe9el}}
+
+\hypertarget{conclusion}{%
+\section{Conclusion}\label{conclusion}}
+
+\hypertarget{appendix-annexes}{%
+\appendix}
+
+
+\hypertarget{annexes}{%
+\section{Annexes}\label{annexes}}
+
+
+
+\pagebreak
+\addcontentsline{toc}{section}{Bibliographie}
+\printbibliography[title={Bibliographie}, nottype=online, nottype=manual]
+\printbibliography[title={Webographie}, type=online]
+\printbibliography[title={Cours universitaires}, type=manual]
+
+\end{document}

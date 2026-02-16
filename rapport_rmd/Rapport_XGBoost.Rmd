@@ -1,0 +1,211 @@
+---
+documentclass: "compterendu"
+lang: true
+babel-lang: "french"
+geometry:
+  - left=2cm
+  - right=2cm
+  - top=2.5cm
+  - bottom=2.5cm
+title: "Les suites d'arbres de décision appliquées aux séries temporelles"
+author: 
+  - GRILO Cassandre
+  - SABASHVILI Rezi
+  - BA Adama
+email: 
+  - cassandre.grilo@tudiant.univ-reims.fr
+  - rezi.sabashvili@etudiant.univ-reims.fr
+  - adama.ndiaye@etudiant.univ-reims.fr
+date: "`r format(Sys.time(), '%d %B %Y')`"
+abstract: "Ce projet explore l'application du boosting aux séries temporelles \\newline L'étude comprend une revue bibliographique sur l’histoire et le fonctionnement de l’algorithme, une partie théorique détaillant les principes mathématiques sous-jacents, ainsi qu’une mise en œuvre pratique sous R."
+keywords:
+  - XGBoost
+  - Série Temporelle
+  - Apprentissage supervisé
+git: "https://gitlab-mi.univ-reims.fr/gril0010/xgboost"
+database: "https://data.gouv.fr"
+anac: "2025-2026"
+diplome: "Master Statistique pour l'Évaluation et la Prévision, 2\\up{ème} année"
+module: "Apprentissage non supervisé"
+enseig: "Philippe Regnault et Frédéric Blanchard"
+evaluation: "Projet"
+coefficient: "3\\up{ème} note de contrôle continu intégral"
+output: 
+  bookdown::pdf_book:
+    citation_package: biblatex
+    template: template.tex
+    fig_caption: yes
+    keep_tex: yes
+    toc: yes
+biblatex: true
+bibliography: biblio-xgboost.bib
+biblio-style: alphabetic
+link-citations: yes
+header-includes:
+  - \usepackage{csquotes}
+---
+
+# Introduction
+
+Le boosting est une méthode d'apprentissage supervisé basée sur les arbres de décision. Cette méthode permet de résoudre des problèmes de classification ou de regression dans différents domaines, nous nous interessons ici à son application dans les séries temporelles. En effet, le boosting permet de prendre en compte des variables explicatives supplémentaires ainsi que de capturer des relations non linéaires, ce qui est difficile à faire avec des méthodes classiques.
+Dans la suite de ce projet nous commencerons par une partie bibliographique de l'histoire de l'algorithme, sa finalité, son champ d'application puis nous verrons son fonctionnement plus en précision avec une partie de théorie mathématique. Enfin nous implémenterons le boosting sous R et nous illustrerons son fonctionnement sur une série temporelle choisie. 
+
+# Revue de littérature
+<!--Ici expliquer par qui, dans quel contexte, comment et pourquoi XGBoost est apparu. (dire que XGBoost = Boosting) -->
+
+# Cadre théorique
+
+```{r, echo = FALSE, warning=FALSE}
+#Ce bloc configure quelques options d'affichage pour les blocs R
+library('knitr')
+opts_chunk$set(comment = '', echo = FALSE,  tidy = TRUE, fig.align='center', fig.width= 4.5, fig.height = 3.2)
+knit_theme$set("moe")
+```
+
+Dans cette partie, nous amenons les outils théoriques de compréhension de la méthode XGBoost. On commencera par comprendre ce qu'est un arbre de décision, comment ça fonctionne et quels sont ses limites, nous verrons ensuite comment l'algorithme du boosting est construit à partir de ces même arbres. Enfin, un paragraphe consacré aux séries temporelles viendra conclure cette partie. 
+
+## Arbre de décision
+Dans ce premier paragraphe, nous expliquons les bases mathématiques des arbres de décision, un exemple d'arbre de décision est présenté en fin de paragraphe, à la Figure \@ref(fig:exemple). Ce paragraphe se base sur les références @regnault_arbre_decision et @springer2017.
+Un arbre de décision est une classe de méthodes d'apprentissage supervisé applicable à des problèmes de régression ou de classification selon la nature, respectivement quantitative ou qualitative, de la variable à prédire. 
+Le processus consiste en la découpe de l'espace de prédiction en rectangles (c'est-à-dire, selon un axe à la fois), en sous-ensembles d'individus avec un comportement homogène de la variable cible. 
+Lorsque la variable cible est quantitative[^commentaire1], comme dans les séries temporelles, les découpes successives s'effectuent en fonction de l'erreur quadratique, que l'on cherche à réduire le plus possible et qui est définie comme suit :
+
+Soit $X_n = (X_1^n, \dots, X_p^n,Y^n)$, une suite d'observation de $p+1$ variables dont on cherche à expliquer la dernière en fonction des $p$ autres, id est $Y$ en fonction de $X_1,\dots,X_p$ et soit $R_1,\dots,R_J$, une partition de l'espace de prévision. L'erreur quadratique s'écrit : $EQ(R_1,\dots,R_J) = \sum_{j=1}^J\sum_{i\in R_j}(y_i-\hat y_j)^2$ 
+
+
+Une fois l'ensemble des découpes effectué, le modèle construit est appelé arbre de décision et permer de prédire la valeur de la variable cible. 
+
+[^commentaire1]: Lorsque la variable cible est qualitative, les découpes successives s'effectuent selon différents critères de découpage, comme l'indice de Gini ou encore l'entrope de Shannon, que nous n'exposerons pas ici. Le résultat obtenu correspond à l'occurrence la plus présente dans la région déterminée. 
+
+Dans le cas d'une prévision quantitiative, le résultat obtenu correpsond à la moyenne de la variable exogène de la région déterminée. 
+
+Mathématiquement, pour $X = (X_1,\dots,X_p)$, le vecteur des variables explicatives, on écrit l'abre de décision $f$ comme suit : $$f(X)= \sum_{m=1}^Mc_m.1_{(X\in R_m)} $$ où $M$ est le nombre total de régions $R$ et $c_m$ la moyenne des observations de la variable $Y$ sur le jeu d'entrainement dans la région $R_m$.
+
+Il est important de ne pas trop découper l'espace pour éviter le surapprentissage. Pour cela, on définit des critères d'arrêt tels que le nombre minimum d'individus dans une région avant et après un découpage, le taux de décroissance de l'erreur ou encore le nombre total de régions (on parle de profondeur de l'arbre).
+L'arbre est créé sur un jeu d'apprentissage et testé sur un jeu de données de validation selon l'algorithme suivant : 
+
+```text
+Initialisation : partition de l’espace de prédiction P = R1,…, RJ
+Tant que les critères d’arrêt ne sont pas satisfaits :
+  Trouver R dans R, k dans {1,…,p} et x réel qui minimisent
+  EQ(P\{R} union {R inter (Xk>= x)} union {R inter (X_k < x)})
+  P = P\{R} union {R inter (Xk>= x)} union {R inter (X_k < x)}
+Fin tant que
+```
+__Algorithme 1:__ Définition d'un arbre de décision.  
+__Source :__ @regnault_arbre_decision    
+__Lecture :__ Algorithme qui partitionne l'espace de départ selon l'erreur quadratique. 
+
+```{r exemple, fig.cap = "Exemple d'arbre de prédiction", out.width="100%", fig.align='center', fig.pos='ht!'}
+knitr::include_graphics(path = "../figures/exemple.png")
+```
+__Source :__ @springer2017 p304-305  
+__Cohorte :__ Jeu de donnnées Hitters.  
+__Lecture :__ À droite un exemple de division, à gauche l'arbre correspondant.   
+
+L'interprétation des arbres de décision est facile, ils permettent de gérer les valeurs manquantes, et prennent en charge les variables qualitatives aussi bien que quantitative de façon plutôt efficace (si tant est qu'on les élague[^commentaire2]), leur prédiction est rarement optimum et ils ont une trop grande variabilité (un petit changement dans la base d'apprentissage peut aboutir à un arbre totalement différent). 
+C'est pourquoi ils sont rarement utilisés en l'état. Le boosting est l'une des méthodes visant à palier ces inconvénients. 
+
+[^commentaire2]: Un arbre trop profond est sur-adapté aux données, son biais est faible mais sa variance est très élevée, il vaut donc mieux se cantonner aux arbres plus petits. Pour éviter de perdre certaines coupures qui pourraient arriver tardivement, on fait grandir l'arbre jusqu'à ce qu'il soit très grand puis on l'élague pour récupérer le sous-arbre le plus efficace. 
+
+## Boosting
+Ce paragraphe sera consacré à la méthode du Boosting et son fondement mathématique, il prend appui sur les références @regnault_bagging_boosting, @hastie_elements_2001, @springer2017, @belaidi_xgboost et @robert_bagging.
+Le boosting consiste à construire une suite d'arbres de décision. Les arbres sont construits les uns après les autres (séquentiellement) à partir des erreurs de l'arbre précédent. Les arbres sont construits à partir d'une sous-division des données que l'on appelle ensemble d'entrainement. Le modèle est ensuite testée sur les données restantes : l'ensemble de validation. 
+Le premier arbre est construit selon la méthode présentée dans le paragraphe précédent, on s'intéresse ensuite aux erreurs de prédiciton de cet arbre afin de se concentrer sur leur prédiction. Ainsi, la suite d'arbres est construite à partir des résidus pour affiner son effic&cité comme illustré par l'Algorithme 2 et la Figure \@ref(fig:exempleboost)
+
+```text
+Initialisation : 
+ f(x) = 0
+ ri = yi pour tout i du jeu d’entraînement
+Pour b = 1,…, B :
+  Construire un arbre fb sur (X, r) selon l’algorithme 1
+  f(x) = f(x) + n.fb(x)
+  r = r - n.fb(x)
+Fin Pour
+```
+__Algorithme 2 :__ Fonctionnement du boosting.  
+__Source :__ @springer2017  
+
+```{r exempleboost, fig.cap = "Fonctionnement du boosting",  out.width="50%", fig.align='center', fig.pos='ht!'}
+knitr::include_graphics(path = "../figures/exempleboosting.png")
+```
+__Source :__ @robert_bagging  
+__Lecture :__ Schématisation de l'algorithme.  
+
+Mathématiquement, cela revient à écrire le boosting sous la forme $\hat f(x) = \sum_{b=1}^B\eta.\hat f_b(x)$ où $x$ est le vecteur des variables explicatives, $\eta$ est le taux d'apprentissage, $\hat f(x)$ l'arbre de décision à l'itération $b$ et $B$ le nombre d'arbres. 
+
+## Séries temporelles
+Étant donnée l'application de cette méthode aux séries temporelles, nous avons pensé bon de faire un paragraphe introductif à ce genre de données. Ce paragraphe s'appuie sur les références @maes_series_temporelles et @brockwell_davis_1996.
+Une série temporelle est une suite de données quantitatives indicée par le temps, discrète $x_1, \dots, x_T$ ou continue $(x_t), t \in \mathbb R$. Ces valeurs sont des réalisations de ce qu'on appelle un processus stochastique c'est-à-dire une suite de variables aléatoire $\{X_t,t\in T\}$. Le processus est dit discret si $\{X_t,t\subseteq \mathbb Z\}$ et continu si $\{X_t,t\subseteq \mathbb R\}$. 
+Les séries temporelles sont présentes dans de nombreux domaines qu'ils soient financiers ou démographiques, tout ce qui touche à l'évolution temporelle d'une entité peut être modélisée par une série chronologique. 
+Les séries temporelles peuvent être définies selon trois principales composantes :
+
+ * La tendance $m_t$ qui représente l'évolution à long terme de la série (croissance, baisse)
+ * La saisonnalité $T_t$ qui représente l'évolution périodique de la série à court et moyen terme (pic de ventes de roses à la Saint-Valentin par exemple, périodicité annuelle)
+ * La composante conjoncturelle $U_t$ qui représente les variations aléatoires. 
+ 
+On obtient donc des séries temporelles de la forme $X_t = m_t + S_t + Ut$ (modèle additif) ou encore $X_t = m_t\times S_t\times U_t$ (modèle multiplicatif). 
+Toutes les séries n'ont pas de tendances ou de saisonnalité et sont usuellement traitées pour se ramener au cas stationnaire, comprenez série dont la moyenne et la variance sont constantes dans le temps. Elles sont ensuite approchées par des modèles de moyennes mobiles (MA), autoregressif (AR) ou une combinaison des deux (ARMA,ARIMA,SARIMA) etc. 
+ARIMA et SARIMA restent des modèles linéaires qui capturent la dépendance temporelle et la saisonnalité, mais ils ne gèrent pas facilement des variables explicatives multiples ou des relations non linéaires, contrairement au boosting.
+
+Bien qu'appliable dans de nombreuses situations, le boosting ne permet pas de de gérer les séries temporelles sans pré-traitement. Il est nécessaire d'adapter les données en construisant de noouvelles variables explicatives à partir des valeurs passées, communément appelées retard (ou lag). 
+Pour déterminer les retars les plus pertinents à ajouter, on utilise la fonction d'autocorrélation (ACF) définie par : $$\rho_X(h) = \frac{\gamma _X(h)}{\gamma _X(0)} = Cor(X_{t+h},X_t) $$ où $\gamma_X(h) = Cov(X_{t+h},X_t)$.
+Cette fonction permet de mesurer la corrélation entre le série et elle-même.
+En plus des retards, des variables explicatives telles que le mois ou l'année peuvent aussi être ajoutées. 
+
+# Implémentation sous R
+## Fonctions XGBoost et paramètres 
+<!--Expliquer le fonctionnement de la fonction, regarder la doc en gros -->
+
+Le modèle XGBoost (comprenez Extreme Gradient Boosting) est un algorithme utilisant la méthode du boosting. Il y a plusieurs hyper-paramètres à sélectionner, présenté dans le Tableau \@ref(tab:tableau1)
+
+```{r tableau1, message = FALSE, fig.pos="H"}
+library(knitr)
+library(dplyr)
+library(kableExtra)
+
+tableau <- data.frame(
+  Catégorie = c(
+    "","Paramètres", "des arbres" ,"de décision","",
+    "","Paramètres", "du boosting", ""),
+  Paramètre = c(
+    "max_depth", "min_child_weight", "gamma / min_split_rate", "colsample_bytree", "booster",
+    "eta / learning_rate", "objective", "eval_metric", "nrounds"
+  ),
+  Description = c(
+    "Profondeur maximale d’un arbre",
+    "Nombre minimum d’individus dans les régions",
+    "Gain minimal accepté pour ajouter une nouvelle branche",
+    "Pourcentage de variables à utiliser pour chaque arbre",
+    "Pourcentage des observations à utiliser pour chaque arbre",
+    "Taux d’apprentissage",
+    "Fonction de perte à minimiser",
+    "Métrique pour évaluer la performance du modèle",
+    "Nombre d’arbres successifs"
+  ),
+  stringsAsFactors = FALSE
+)
+
+kable(
+  tableau,
+  format = "latex",
+  booktabs = TRUE,
+  caption = "Paramètres des arbres de décision et du boosting",
+  col.names = NULL,
+  align = c("l", "l", "l")
+) %>%
+  kable_styling(latex_options = c("hold_position"))
+```
+__Lecture :__ Présentation des hyper-paramètres séparés selon leur utilisation pour les arbres/ le boosting. 
+
+## Illustration sur un cas réel
+<!-- Trouver une série temporelle et appliquer le code R à cette série. Faire les conclusions et les comparaison avec d'autres méthodes même si on a pas vu ça en série temp. -->
+
+# Conclusion
+
+
+
+# (APPENDIX) Annexes {-}
+
+# Annexes
+<!-- Mettre le code ici -->

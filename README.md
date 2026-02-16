@@ -10,7 +10,7 @@ L'objectif de ce projet est d'étudier XGBoost. Comprendre sa finalité, son cha
 
 
 ## Description
-XGBoost est une méthode d'apprentissage supervisé basé sur les arbres de décision. Ce dépôt git contient un rapport explicatif de cette méthode ainsi qu'une application aux séries temporelles. 
+XGBoost est une méthode d'apprentissage supervisé basée sur les arbres de décision. Ce dépôt git contient un rapport explicatif de cette méthode ainsi qu'une application aux séries temporelles. 
 
 *XGBoost is a supervised learning method based on decision trees. This repository contains a explanatory report of this method and an application to time series.*
 
