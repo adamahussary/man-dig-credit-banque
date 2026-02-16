@@ -51,7 +51,14 @@ Le boosting est une méthode d'apprentissage supervisé basée sur les arbres de
 Dans la suite de ce projet nous commencerons par une partie bibliographique de l'histoire de l'algorithme, sa finalité, son champ d'application puis nous verrons son fonctionnement plus en précision avec une partie de théorie mathématique. Enfin nous implémenterons le boosting sous R et nous illustrerons son fonctionnement sur une série temporelle choisie. 
 
 # Revue de littérature
-<!--Ici expliquer par qui, dans quel contexte, comment et pourquoi XGBoost est apparu. (dire que XGBoost = Boosting) -->
+Le boosting trouve son origine dans une question posée par Kearn et Valiant en 1988-1989 : _Est-il possible de produire un strong learner à partir de weak learners ?_.
+À cette époque, de nombreuses méthodes existent dont les performances sont peu satisfaisantes (légèrement supérieures au hasard) ; on appelle ces méthodes des _weak learners_. A l'opposé, on appelle _strong learners_ les classifieurs fortement corrélés avec la classification réelle. 
+C'est en 1990 que Robert Schapire apporte une réponse, positive, à cette question, ouvrant la voix aux premiers algorithmes de boosting. 
+La première implémentation emblématique du boosting est __AdaBoost__. __AdaBoost__ combine séquentiellement plusieurs classifieurs faibles, chaque nouvel arbre cherchant à corriger les erreurs des précédents. Bien qu’innovant pour l’époque, AdaBoost présente fondamentalement des limites : il utilise généralement des arbres très simples, offre peu de mécanismes de régularisation et devient moins performant sur de très grands ensembles de données.
+
+L'algorithme le plus récent de boosting est __XGBoost__, implémenté la première fois en mars 2014, il y a presque 12 ans. C'est au sein du groupe DMLC (Distributed Deep Machine Learning Community) que Tianqi Chen, alors étudiant à l'université de Washington, a commencé ce projet de recherche. XGBoost commence à prendre de l'ampleur après sa victoire au Higgs Machine Learning Challenge, et est aujourd'hui développé sur Python, R, Java, Julia, Perl et d'autre langages. 
+Il est aujourd’hui largement utilisé pour la classification, la régression et l’analyse de données tabulaires volumineuses. __XGBoost__ est souvent préféré dans les compétitions Kaggle, car apprécié pour sa rapidité et son optimisation informatique,en effet, son grand nombre d'hyper-paramètres permet précision, souplesse et efficacité tout en restant accessible aux profanes des mathématiques. 
+
 
 # Cadre théorique
 
@@ -109,7 +116,7 @@ C'est pourquoi ils sont rarement utilisés en l'état. Le boosting est l'une des
 [^commentaire2]: Un arbre trop profond est sur-adapté aux données, son biais est faible mais sa variance est très élevée, il vaut donc mieux se cantonner aux arbres plus petits. Pour éviter de perdre certaines coupures qui pourraient arriver tardivement, on fait grandir l'arbre jusqu'à ce qu'il soit très grand puis on l'élague pour récupérer le sous-arbre le plus efficace. 
 
 ## Boosting
-Ce paragraphe sera consacré à la méthode du Boosting et son fondement mathématique, il prend appui sur les références @regnault_bagging_boosting, @hastie_elements_2001, @springer2017, @belaidi_xgboost et @robert_bagging.
+Ce paragraphe sera consacré à la méthode du Boosting et son fondement mathématique, il prend appui sur les références @regnault_bagging_boosting, @hastie_elements_2001, @springer2017 et @robert_bagging.
 Le boosting consiste à construire une suite d'arbres de décision. Les arbres sont construits les uns après les autres (séquentiellement) à partir des erreurs de l'arbre précédent. Les arbres sont construits à partir d'une sous-division des données que l'on appelle ensemble d'entrainement. Le modèle est ensuite testée sur les données restantes : l'ensemble de validation. 
 Le premier arbre est construit selon la méthode présentée dans le paragraphe précédent, on s'intéresse ensuite aux erreurs de prédiciton de cet arbre afin de se concentrer sur leur prédiction. Ainsi, la suite d'arbres est construite à partir des résidus pour affiner son effic&cité comme illustré par l'Algorithme 2 et la Figure \@ref(fig:exempleboost)
 
