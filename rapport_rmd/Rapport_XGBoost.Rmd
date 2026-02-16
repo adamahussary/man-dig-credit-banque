@@ -56,7 +56,7 @@ Le boosting trouve son origine dans une question posée par Kearn et Valiant en 
 C'est en 1990 que Robert Schapire apporte une réponse, positive, à cette question, ouvrant la voix aux premiers algorithmes de boosting. 
 La première implémentation emblématique du boosting est __AdaBoost__. __AdaBoost__ combine séquentiellement plusieurs classifieurs faibles, chaque nouvel arbre cherchant à corriger les erreurs des précédents. Bien qu’innovant pour l’époque, AdaBoost présente fondamentalement des limites : il utilise généralement des arbres très simples, offre peu de mécanismes de régularisation et devient moins performant sur de très grands ensembles de données.
 
-L'algorithme le plus récent de boosting est __XGBoost__, implémenté la première fois en mars 2014, il y a presque 12 ans. C'est au sein du groupe DMLC (Distributed Deep Machine Learning Community) que Tianqi Chen, alors étudiant à l'université de Washington, a commencé ce projet de recherche. XGBoost commence à prendre de l'ampleur après sa victoire au Higgs Machine Learning Challenge, et est aujourd'hui développé sur Python, R, Java, Julia, Perl et d'autre langages. 
+L'algorithme le plus récent de boosting est __XGBoost__, implémenté la première fois en mars 2014, il y a presque 12 ans. C'est au sein du groupe DMLC (Distributed Deep Machine Learning Community) que Tianqi Chen, alors étudiant à l'université de Washington, a commencé ce projet de recherche. __XGBoost__ commence à prendre de l'ampleur après sa victoire au Higgs Machine Learning Challenge, et est aujourd'hui développé sur Python, R, Java, Julia, Perl et d'autre langages. 
 Il est aujourd’hui largement utilisé pour la classification, la régression et l’analyse de données tabulaires volumineuses. __XGBoost__ est souvent préféré dans les compétitions Kaggle, car apprécié pour sa rapidité et son optimisation informatique,en effet, son grand nombre d'hyper-paramètres permet précision, souplesse et efficacité tout en restant accessible aux profanes des mathématiques. 
 
 
@@ -103,7 +103,7 @@ __Algorithme 1:__ Définition d'un arbre de décision.
 __Source :__ @regnault_arbre_decision    
 __Lecture :__ Algorithme qui partitionne l'espace de départ selon l'erreur quadratique. 
 
-```{r exemple, fig.cap = "Exemple d'arbre de prédiction", out.width="100%", fig.align='center', fig.pos='ht!'}
+```{r exemple, fig.pos = "Exemple d'arbre de prédiciton", out.width="100%", fig.align='center', fig.pos='H'}
 knitr::include_graphics(path = "../figures/exemple.png")
 ```
 __Source :__ @springer2017 p304-305  
@@ -133,7 +133,7 @@ Fin Pour
 __Algorithme 2 :__ Fonctionnement du boosting.  
 __Source :__ @springer2017  
 
-```{r exempleboost, fig.cap = "Fonctionnement du boosting",  out.width="50%", fig.align='center', fig.pos='ht!'}
+```{r exempleboost, fig.cap = "Fonctionnement du boosting",  out.width="50%", fig.align='center', fig.pos='H'}
 knitr::include_graphics(path = "../figures/exempleboosting.png")
 ```
 __Source :__ @robert_bagging  
@@ -161,10 +161,10 @@ Cette fonction permet de mesurer la corrélation entre le série et elle-même.
 En plus des retards, des variables explicatives telles que le mois ou l'année peuvent aussi être ajoutées. 
 
 # Implémentation sous R
-## Fonctions XGBoost et paramètres 
-<!--Expliquer le fonctionnement de la fonction, regarder la doc en gros -->
+## Fonction XGBoost et paramètres
+Nous présentons à présent l’algorithme XGBoost dans son cadre général d’implémentation, en nous appuyant sur la documentation officielle @docu_xgboost. Il ne s’agit pas ici de son application aux séries temporelles, mais de décrire son fonctionnement algorithmique et les principaux mécanismes qui structurent la fonction d’apprentissage.
 
-Le modèle XGBoost (comprenez Extreme Gradient Boosting) est un algorithme utilisant la méthode du boosting. Il y a plusieurs hyper-paramètres à sélectionner, présenté dans le Tableau \@ref(tab:tableau1)
+Le package xgboost de R est une implémentation du gradien boosting proposé par Jerome Friedman en 2000-2001. Deux fonctions principales sont proposées `xgboost()` permet un entraînement rapide avec les paramètres essentiels dont les principaux sont présentés dans le Tableau \@ref(tab:tableau1).
 
 ```{r tableau1, message = FALSE, fig.pos="H"}
 library(knitr)
@@ -204,6 +204,49 @@ kable(
   kable_styling(latex_options = c("hold_position"))
 ```
 __Lecture :__ Présentation des hyper-paramètres séparés selon leur utilisation pour les arbres/ le boosting. 
+
+La fonction `xgb.train()`offre davantage de flexibilité et constitue le coeur de l'algorithme. Elle utilise un format de données spécifique, `xgb.DMatrix`, optimisé pour le calcul et la gestion des matrices creuses. Cette structure permet notamment d'améliorer la vitesse d'exécution et de gérer des options plus avancées. 
+
+L'exemple suivant est extrait de la documentation R du package XGBoost @docu_xgboost. Il s'agit dans cet exemple de prédire une variable binaire sur la toxixité des champignons. 
+
+Chargement du package et des données :
+```{r mushroom, echo = TRUE}
+library(xgboost)
+data(agaricus.train, package='xgboost')
+data(agaricus.test, package='xgboost')
+```
+
+Définition des jeux d'entraînement et de test :
+```{r mushroom2, echo = TRUE}
+train <- agaricus.train
+test <- agaricus.test
+```
+
+Entrainement du modèle
+```{r mushroom3, echo=TRUE}
+bst <- xgboost(data = train$data, label = train$label, max_depth = 2, eta = 1,
+               nrounds = 2, objective = "binary:logistic", nthread = 2)
+```
+
+Sauvegarde et stockage du modèle
+```{r mushroom4, echo= TRUE}
+xgb.save(bst, 'model.save')
+bst = xgb.load('model.save')
+```
+
+Prédiction
+```{r, echo =TRUE}
+xgb.parameters(bst) <- list(nthread = 2)
+```
+
+Modèle en fichier texte
+```{r, echo =TRUE}
+pred <- predict(bst, test$data)
+```
+
+
+
+L'utilisation de xgb.DMatrix 
 
 ## Illustration sur un cas réel
 <!-- Trouver une série temporelle et appliquer le code R à cette série. Faire les conclusions et les comparaison avec d'autres méthodes même si on a pas vu ça en série temp. -->

@@ -360,6 +360,14 @@ Dans la suite de ce projet nous commencerons par une partie bibliographique de l
 \hypertarget{revue-de-littuxe9rature}{%
 \section{Revue de littérature}\label{revue-de-littuxe9rature}}
 
+Le boosting trouve son origine dans une question posée par Kearn et Valiant en 1988-1989 : \emph{Est-il possible de produire un strong learner à partir de weak learners ?}.
+À cette époque, de nombreuses méthodes existent dont les performances sont peu satisfaisantes (légèrement supérieures au hasard) ; on appelle ces méthodes des \emph{weak learners}. A l'opposé, on appelle \emph{strong learners} les classifieurs fortement corrélés avec la classification réelle.
+C'est en 1990 que Robert Schapire apporte une réponse, positive, à cette question, ouvrant la voix aux premiers algorithmes de boosting.
+La première implémentation emblématique du boosting est \textbf{AdaBoost}. \textbf{AdaBoost} combine séquentiellement plusieurs classifieurs faibles, chaque nouvel arbre cherchant à corriger les erreurs des précédents. Bien qu'innovant pour l'époque, AdaBoost présente fondamentalement des limites : il utilise généralement des arbres très simples, offre peu de mécanismes de régularisation et devient moins performant sur de très grands ensembles de données.
+
+L'algorithme le plus récent de boosting est \textbf{XGBoost}, implémenté la première fois en mars 2014, il y a presque 12 ans. C'est au sein du groupe DMLC (Distributed Deep Machine Learning Community) que Tianqi Chen, alors étudiant à l'université de Washington, a commencé ce projet de recherche. \textbf{XGBoost} commence à prendre de l'ampleur après sa victoire au Higgs Machine Learning Challenge, et est aujourd'hui développé sur Python, R, Java, Julia, Perl et d'autre langages.
+Il est aujourd'hui largement utilisé pour la classification, la régression et l'analyse de données tabulaires volumineuses. \textbf{XGBoost} est souvent préféré dans les compétitions Kaggle, car apprécié pour sa rapidité et son optimisation informatique,en effet, son grand nombre d'hyper-paramètres permet précision, souplesse et efficacité tout en restant accessible aux profanes des mathématiques.
+
 \hypertarget{cadre-thuxe9orique}{%
 \section{Cadre théorique}\label{cadre-thuxe9orique}}
 
@@ -399,14 +407,7 @@ L'arbre est créé sur un jeu d'apprentissage et testé sur un jeu de données d
 \textbf{Source :} \textcite{regnault_arbre_decision}\\
 \textbf{Lecture :} Algorithme qui partitionne l'espace de départ selon l'erreur quadratique.
 
-\begin{figure}[ht!]
-
-{\centering \includegraphics[width=1\linewidth]{../figures/exemple} 
-
-}
-
-\caption{Exemple d'arbre de prédiction}\label{fig:exemple}
-\end{figure}
+\begin{center}\includegraphics[width=1\linewidth]{../figures/exemple} \end{center}
 
 \textbf{Source :} \textcite{springer2017} p304-305\\
 \textbf{Cohorte :} Jeu de donnnées Hitters.\\
@@ -418,7 +419,7 @@ C'est pourquoi ils sont rarement utilisés en l'état. Le boosting est l'une des
 \hypertarget{boosting}{%
 \subsection{Boosting}\label{boosting}}
 
-Ce paragraphe sera consacré à la méthode du Boosting et son fondement mathématique, il prend appui sur les références \textcite{regnault_bagging_boosting}, \textcite{hastie_elements_2001}, \textcite{springer2017}, \textcite{belaidi_xgboost} et \textcite{robert_bagging}.
+Ce paragraphe sera consacré à la méthode du Boosting et son fondement mathématique, il prend appui sur les références \textcite{regnault_bagging_boosting}, \textcite{hastie_elements_2001}, \textcite{springer2017} et \textcite{robert_bagging}.
 Le boosting consiste à construire une suite d'arbres de décision. Les arbres sont construits les uns après les autres (séquentiellement) à partir des erreurs de l'arbre précédent. Les arbres sont construits à partir d'une sous-division des données que l'on appelle ensemble d'entrainement. Le modèle est ensuite testée sur les données restantes : l'ensemble de validation.
 Le premier arbre est construit selon la méthode présentée dans le paragraphe précédent, on s'intéresse ensuite aux erreurs de prédiciton de cet arbre afin de se concentrer sur leur prédiction. Ainsi, la suite d'arbres est construite à partir des résidus pour affiner son effic\&cité comme illustré par l'Algorithme 2 et la Figure \ref{fig:exempleboost}
 
@@ -438,7 +439,7 @@ Le premier arbre est construit selon la méthode présentée dans le paragraphe 
 \textbf{Algorithme 2 :} Fonctionnement du boosting.\\
 \textbf{Source :} \textcite{springer2017}
 
-\begin{figure}[ht!]
+\begin{figure}[H]
 
 {\centering \includegraphics[width=0.5\linewidth]{../figures/exempleboosting} 
 
@@ -482,10 +483,12 @@ En plus des retards, des variables explicatives telles que le mois ou l'année p
 \hypertarget{impluxe9mentation-sous-r}{%
 \section{Implémentation sous R}\label{impluxe9mentation-sous-r}}
 
-\hypertarget{fonctions-xgboost-et-paramuxe8tres}{%
-\subsection{Fonctions XGBoost et paramètres}\label{fonctions-xgboost-et-paramuxe8tres}}
+\hypertarget{fonction-xgboost-et-paramuxe8tres}{%
+\subsection{Fonction XGBoost et paramètres}\label{fonction-xgboost-et-paramuxe8tres}}
 
-Le modèle XGBoost (comprenez Extreme Gradient Boosting) est un algorithme utilisant la méthode du boosting. Il y a plusieurs hyper-paramètres à sélectionner, présenté dans le Tableau \ref{tab:tableau1}
+Nous présentons à présent l'algorithme XGBoost dans son cadre général d'implémentation, en nous appuyant sur la documentation officielle \textcite{docu_xgboost}. Il ne s'agit pas ici de son application aux séries temporelles, mais de décrire son fonctionnement algorithmique et les principaux mécanismes qui structurent la fonction d'apprentissage.
+
+Le package xgboost de R est une implémentation du gradien boosting proposé par Jerome Friedman en 2000-2001. Deux fonctions principales sont proposées \texttt{xgboost()} permet un entraînement rapide avec les paramètres essentiels dont les principaux sont présentés dans le Tableau \ref{tab:tableau1}.
 
 \begin{table}[!h]
 \centering
@@ -508,6 +511,87 @@ du boosting & eval\_metric & Métrique pour évaluer la performance du modèle\\
 \end{table}
 
 \textbf{Lecture :} Présentation des hyper-paramètres séparés selon leur utilisation pour les arbres/ le boosting.
+
+La fonction \texttt{xgb.train()}offre davantage de flexibilité et constitue le coeur de l'algorithme. Elle utilise un format de données spécifique, \texttt{xgb.DMatrix}, optimisé pour le calcul et la gestion des matrices creuses. Cette structure permet notamment d'améliorer la vitesse d'exécution et de gérer des options plus avancées.
+
+L'exemple suivant est extrait de la documentation R du package XGBoost \textcite{docu_xgboost}. Il s'agit dans cet exemple de prédire une variable binaire sur la toxixité des champignons.
+
+Chargement du package et des données :
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(xgboost)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Warning: package 'xgboost' was built under R version 4.3.3
+\end{verbatim}
+
+\begin{verbatim}
+
+Attaching package: 'xgboost'
+\end{verbatim}
+
+\begin{verbatim}
+The following object is masked from 'package:dplyr':
+
+    slice
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{data}\NormalTok{(agaricus.train, }\AttributeTok{package =} \StringTok{"xgboost"}\NormalTok{)}
+\FunctionTok{data}\NormalTok{(agaricus.test, }\AttributeTok{package =} \StringTok{"xgboost"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Définition des jeux d'entraînement et de test :
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{train }\OtherTok{\textless{}{-}}\NormalTok{ agaricus.train}
+\NormalTok{test }\OtherTok{\textless{}{-}}\NormalTok{ agaricus.test}
+\end{Highlighting}
+\end{Shaded}
+
+Entrainement du modèle
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{bst }\OtherTok{\textless{}{-}} \FunctionTok{xgboost}\NormalTok{(}\AttributeTok{data =}\NormalTok{ train}\SpecialCharTok{$}\NormalTok{data, }\AttributeTok{label =}\NormalTok{ train}\SpecialCharTok{$}\NormalTok{label, }\AttributeTok{max\_depth =} \DecValTok{2}\NormalTok{, }\AttributeTok{eta =} \DecValTok{1}\NormalTok{, }\AttributeTok{nrounds =} \DecValTok{2}\NormalTok{,}
+    \AttributeTok{objective =} \StringTok{"binary:logistic"}\NormalTok{, }\AttributeTok{nthread =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] train-logloss:0.233376 
+[2] train-logloss:0.136658 
+\end{verbatim}
+
+Sauvegarde et stockage du modèle
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{xgb.save}\NormalTok{(bst, }\StringTok{"model.save"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] TRUE
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{bst }\OtherTok{=} \FunctionTok{xgb.load}\NormalTok{(}\StringTok{"model.save"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Prédiction
+
+Modèle en fichier texte
+
+L'utilisation de xgb.DMatrix
 
 \hypertarget{illustration-sur-un-cas-ruxe9el}{%
 \subsection{Illustration sur un cas réel}\label{illustration-sur-un-cas-ruxe9el}}
