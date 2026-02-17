@@ -207,48 +207,84 @@ __Lecture :__ Présentation des hyper-paramètres séparés selon leur utilisati
 
 La fonction `xgb.train()`offre davantage de flexibilité et constitue le coeur de l'algorithme. Elle utilise un format de données spécifique, `xgb.DMatrix`, optimisé pour le calcul et la gestion des matrices creuses. Cette structure permet notamment d'améliorer la vitesse d'exécution et de gérer des options plus avancées. 
 
-L'exemple suivant est extrait de la documentation R du package XGBoost @docu_xgboost. Il s'agit dans cet exemple de prédire une variable binaire sur la toxixité des champignons. 
+Les exemples suivants sont extraits de la documentation R du package XGBoost @docu_xgboost. Il s'agit dans ces exemples de prédire une variable binaire sur la toxixité des champignons. 
 
-Chargement du package et des données :
-```{r mushroom, echo = TRUE}
+### Fonction XGBoost 
+On a une utilisation simplifiée de XGBoost via la fonction xgboost. 
+
+
+```{r mushroom, echo = TRUE, warning=FALSE, message=FALSE}
+# Chargement du package et des données
 library(xgboost)
 data(agaricus.train, package='xgboost')
 data(agaricus.test, package='xgboost')
-```
 
-Définition des jeux d'entraînement et de test :
-```{r mushroom2, echo = TRUE}
+#Définition des jeux d'entraînement et de test :
 train <- agaricus.train
 test <- agaricus.test
-```
 
-Entrainement du modèle
-```{r mushroom3, echo=TRUE}
-bst <- xgboost(data = train$data, label = train$label, max_depth = 2, eta = 1,
-               nrounds = 2, objective = "binary:logistic", nthread = 2)
-```
+#Entrainement du modèle
+bst <- xgboost(data = train$data, label = train$label, 
+               max_depth = 2, eta = 1, nrounds = 2, 
+               objective = "binary:logistic", nthread = 2)
 
-Sauvegarde et stockage du modèle
-```{r mushroom4, echo= TRUE}
+#Sauvegarde et stockage du modèle
 xgb.save(bst, 'model.save')
+
+#Prédiction
 bst = xgb.load('model.save')
-```
-
-Prédiction
-```{r, echo =TRUE}
 xgb.parameters(bst) <- list(nthread = 2)
-```
-
-Modèle en fichier texte
-```{r, echo =TRUE}
 pred <- predict(bst, test$data)
+
+#Calcul de performance
+pred_label <- ifelse(pred >0.5,1,0)
+mean(pred_label == test$label)
+table(Predicted = pred_label, Actual = test$label)
 ```
 
+Cette façon de faire simplifie grandement l'utilisation du package, les connaissances mathématiques ne sont pas nécessaires puisque tout est géré en interne par la fonction xgboost, et les résultats sont très satisfaisants avec `r mean(pred_label == test$label)*100`% d'e bonne réponse d'accuracy.
+
+### DMatrix
+Pour optimiser la méthode, il est bon d'utiliser le format préférentiel de XGBoost, la `DMatrix`. Elle permet d'utiliser la fonction `xgb.train` et de sélectionner les paramètres.
 
 
-L'utilisation de xgb.DMatrix 
+```{r matrix, echo = TRUE}
+#Création d'une DMatrix 
+dtrain <- xgb.DMatrix(train$data, label = train$label, nthread = 2)
+class(dtrain)
+head(getinfo(dtrain,'label'))
+
+#Enregistrement en format binaire
+xgb.DMatrix.save(dtrain, 'xgb.DMatrix')
+dtrain = xgb.DMatrix('xgb.DMatrix')
+
+#Définition des différents paramètres
+logregobj <- function(preds, dtrain) { 
+  labels <- getinfo(dtrain, "label") 
+  preds <- 1/(1 + exp(-preds))
+  grad <- preds - labels
+  hess <- preds * (1 - preds)
+  return(list(grad = grad, hess = hess)) }
+
+evalerror <- function(preds, dtrain) {
+  labels <- getinfo(dtrain, "label") 
+  err <- sqrt(mean((preds-labels)^2))
+  return(list(metric = "MSE", value = err)) }
+
+#Utilisation de xgb.train
+dtest <- xgb.DMatrix(test$data, label = test$label, nthread = 2)
+watchlist <- list(eval = dtest, train = dtrain)
+param <- list(max_depth = 2, eta = 1, nthread = 2)
+
+bst <- xgb.train(param, dtrain, nrounds = 2, watchlist, logregobj, evalerror, maximize = FALSE)
+```
+
+Les résultats obtenus ici ne sont pas bons, l'objectif de l'exemple est simplement de montrer la marche à suivre pour utiliser `xgb.train`. On voit aisément que la tâche est plus complexe puisqu'il faut sélectionner les paramètres optimaux - ici, ils sont posés au hasard. 
+
 
 ## Illustration sur un cas réel
+Interessons-nous maintenant aux cas des séries temporelles. Pour illustrer l'utilisation d'XGBoost dans ce contexte, nous avons sélectionné une base de données...
+
 <!-- Trouver une série temporelle et appliquer le code R à cette série. Faire les conclusions et les comparaison avec d'autres méthodes même si on a pas vu ça en série temp. -->
 
 # Conclusion

@@ -215,7 +215,7 @@
   \newcounter{nbaut}
   \setcounter{nbaut}{3} % Nombre d'auteurs
   \author{GRILO Cassandre \\ SABASHVILI Rezi \\ BA Adama}
-      \date{16 February 2026}
+      \date{17 February 2026}
 
  \resume{Ce projet explore l'application du boosting aux séries temporelles \newline L'étude comprend une revue bibliographique sur l'histoire et le fonctionnement de l'algorithme, une partie théorique détaillant les principes mathématiques sous-jacents, ainsi qu'une mise en œuvre pratique sous R.}
  \keywords{XGBoost, Série Temporelle, Apprentissage supervisé.}
@@ -246,7 +246,7 @@
 %\email{\href{mailto:cassandre.grilo@tudiant.univ-reims.fr}{\nolinkurl{cassandre.grilo@tudiant.univ-reims.fr}}\href{mailto:rezi.sabashvili@etudiant.univ-reims.fr}{\nolinkurl{rezi.sabashvili@etudiant.univ-reims.fr}}\href{mailto:adama.ndiaye@etudiant.univ-reims.fr}{\nolinkurl{adama.ndiaye@etudiant.univ-reims.fr}}}
 \logouniv{logo_URCA.pdf}
 \logoufr{logoSEN.pdf}
-\date{16 February 2026}
+\date{17 February 2026}
 \diplome{Master Statistique pour l'Évaluation et la Prévision, 2\up{ème} année}
 \anac{2025-2026}
 \module{Apprentissage non supervisé}
@@ -514,51 +514,25 @@ du boosting & eval\_metric & Métrique pour évaluer la performance du modèle\\
 
 La fonction \texttt{xgb.train()}offre davantage de flexibilité et constitue le coeur de l'algorithme. Elle utilise un format de données spécifique, \texttt{xgb.DMatrix}, optimisé pour le calcul et la gestion des matrices creuses. Cette structure permet notamment d'améliorer la vitesse d'exécution et de gérer des options plus avancées.
 
-L'exemple suivant est extrait de la documentation R du package XGBoost \textcite{docu_xgboost}. Il s'agit dans cet exemple de prédire une variable binaire sur la toxixité des champignons.
+Les exemples suivants sont extraits de la documentation R du package XGBoost \textcite{docu_xgboost}. Il s'agit dans ces exemples de prédire une variable binaire sur la toxixité des champignons.
 
-Chargement du package et des données :
+\hypertarget{fonction-xgboost}{%
+\subsubsection{Fonction XGBoost}\label{fonction-xgboost}}
+
+On a une utilisation simplifiée de XGBoost via la fonction xgboost.
 
 \begin{Shaded}
 \begin{Highlighting}[]
+\CommentTok{\# Chargement du package et des données}
 \FunctionTok{library}\NormalTok{(xgboost)}
-\end{Highlighting}
-\end{Shaded}
-
-\begin{verbatim}
-Warning: package 'xgboost' was built under R version 4.3.3
-\end{verbatim}
-
-\begin{verbatim}
-
-Attaching package: 'xgboost'
-\end{verbatim}
-
-\begin{verbatim}
-The following object is masked from 'package:dplyr':
-
-    slice
-\end{verbatim}
-
-\begin{Shaded}
-\begin{Highlighting}[]
 \FunctionTok{data}\NormalTok{(agaricus.train, }\AttributeTok{package =} \StringTok{"xgboost"}\NormalTok{)}
 \FunctionTok{data}\NormalTok{(agaricus.test, }\AttributeTok{package =} \StringTok{"xgboost"}\NormalTok{)}
-\end{Highlighting}
-\end{Shaded}
 
-Définition des jeux d'entraînement et de test :
-
-\begin{Shaded}
-\begin{Highlighting}[]
+\CommentTok{\# Définition des jeux d\textquotesingle{}entraînement et de test :}
 \NormalTok{train }\OtherTok{\textless{}{-}}\NormalTok{ agaricus.train}
 \NormalTok{test }\OtherTok{\textless{}{-}}\NormalTok{ agaricus.test}
-\end{Highlighting}
-\end{Shaded}
 
-Entrainement du modèle
-
-\begin{Shaded}
-\begin{Highlighting}[]
+\CommentTok{\# Entrainement du modèle}
 \NormalTok{bst }\OtherTok{\textless{}{-}} \FunctionTok{xgboost}\NormalTok{(}\AttributeTok{data =}\NormalTok{ train}\SpecialCharTok{$}\NormalTok{data, }\AttributeTok{label =}\NormalTok{ train}\SpecialCharTok{$}\NormalTok{label, }\AttributeTok{max\_depth =} \DecValTok{2}\NormalTok{, }\AttributeTok{eta =} \DecValTok{1}\NormalTok{, }\AttributeTok{nrounds =} \DecValTok{2}\NormalTok{,}
     \AttributeTok{objective =} \StringTok{"binary:logistic"}\NormalTok{, }\AttributeTok{nthread =} \DecValTok{2}\NormalTok{)}
 \end{Highlighting}
@@ -569,10 +543,9 @@ Entrainement du modèle
 [2] train-logloss:0.136658 
 \end{verbatim}
 
-Sauvegarde et stockage du modèle
-
 \begin{Shaded}
 \begin{Highlighting}[]
+\CommentTok{\# Sauvegarde et stockage du modèle}
 \FunctionTok{xgb.save}\NormalTok{(bst, }\StringTok{"model.save"}\NormalTok{)}
 \end{Highlighting}
 \end{Shaded}
@@ -583,18 +556,121 @@ Sauvegarde et stockage du modèle
 
 \begin{Shaded}
 \begin{Highlighting}[]
+\CommentTok{\# Prédiction}
 \NormalTok{bst }\OtherTok{=} \FunctionTok{xgb.load}\NormalTok{(}\StringTok{"model.save"}\NormalTok{)}
+\FunctionTok{xgb.parameters}\NormalTok{(bst) }\OtherTok{\textless{}{-}} \FunctionTok{list}\NormalTok{(}\AttributeTok{nthread =} \DecValTok{2}\NormalTok{)}
+\NormalTok{pred }\OtherTok{\textless{}{-}} \FunctionTok{predict}\NormalTok{(bst, test}\SpecialCharTok{$}\NormalTok{data)}
+
+\CommentTok{\# Calcul de performance}
+\NormalTok{pred\_label }\OtherTok{\textless{}{-}} \FunctionTok{ifelse}\NormalTok{(pred }\SpecialCharTok{\textgreater{}} \FloatTok{0.5}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{)}
+\FunctionTok{mean}\NormalTok{(pred\_label }\SpecialCharTok{==}\NormalTok{ test}\SpecialCharTok{$}\NormalTok{label)}
 \end{Highlighting}
 \end{Shaded}
 
-Prédiction
+\begin{verbatim}
+[1] 0.9782744
+\end{verbatim}
 
-Modèle en fichier texte
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{table}\NormalTok{(}\AttributeTok{Predicted =}\NormalTok{ pred\_label, }\AttributeTok{Actual =}\NormalTok{ test}\SpecialCharTok{$}\NormalTok{label)}
+\end{Highlighting}
+\end{Shaded}
 
-L'utilisation de xgb.DMatrix
+\begin{verbatim}
+         Actual
+Predicted   0   1
+        0 813  13
+        1  22 763
+\end{verbatim}
+
+Cette façon de faire simplifie grandement l'utilisation du package, les connaissances mathématiques ne sont pas nécessaires puisque tout est géré en interne par la fonction xgboost, et les résultats sont très satisfaisants avec 97.8274364\% d'e bonne réponse d'accuracy.
+
+\hypertarget{dmatrix}{%
+\subsubsection{DMatrix}\label{dmatrix}}
+
+Pour optimiser la méthode, il est bon d'utiliser le format préférentiel de XGBoost, la \texttt{DMatrix}. Elle permet d'utiliser la fonction \texttt{xgb.train} et de sélectionner les paramètres.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Création d\textquotesingle{}une DMatrix}
+\NormalTok{dtrain }\OtherTok{\textless{}{-}} \FunctionTok{xgb.DMatrix}\NormalTok{(train}\SpecialCharTok{$}\NormalTok{data, }\AttributeTok{label =}\NormalTok{ train}\SpecialCharTok{$}\NormalTok{label, }\AttributeTok{nthread =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{class}\NormalTok{(dtrain)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "xgb.DMatrix"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{head}\NormalTok{(}\FunctionTok{getinfo}\NormalTok{(dtrain, }\StringTok{"label"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 1 0 0 1 0 0
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Enregistrement en format binaire}
+\FunctionTok{xgb.DMatrix.save}\NormalTok{(dtrain, }\StringTok{"xgb.DMatrix"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] TRUE
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{dtrain }\OtherTok{=} \FunctionTok{xgb.DMatrix}\NormalTok{(}\StringTok{"xgb.DMatrix"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[10:51:07] 6513x126 matrix with 143286 entries loaded from xgb.DMatrix
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Définition des différents paramètres}
+\NormalTok{logregobj }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(preds, dtrain) \{}
+\NormalTok{    labels }\OtherTok{\textless{}{-}} \FunctionTok{getinfo}\NormalTok{(dtrain, }\StringTok{"label"}\NormalTok{)}
+\NormalTok{    preds }\OtherTok{\textless{}{-}} \DecValTok{1}\SpecialCharTok{/}\NormalTok{(}\DecValTok{1} \SpecialCharTok{+} \FunctionTok{exp}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{preds))}
+\NormalTok{    grad }\OtherTok{\textless{}{-}}\NormalTok{ preds }\SpecialCharTok{{-}}\NormalTok{ labels}
+\NormalTok{    hess }\OtherTok{\textless{}{-}}\NormalTok{ preds }\SpecialCharTok{*}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{{-}}\NormalTok{ preds)}
+    \FunctionTok{return}\NormalTok{(}\FunctionTok{list}\NormalTok{(}\AttributeTok{grad =}\NormalTok{ grad, }\AttributeTok{hess =}\NormalTok{ hess))}
+\NormalTok{\}}
+
+\NormalTok{evalerror }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(preds, dtrain) \{}
+\NormalTok{    labels }\OtherTok{\textless{}{-}} \FunctionTok{getinfo}\NormalTok{(dtrain, }\StringTok{"label"}\NormalTok{)}
+\NormalTok{    err }\OtherTok{\textless{}{-}} \FunctionTok{sqrt}\NormalTok{(}\FunctionTok{mean}\NormalTok{((preds }\SpecialCharTok{{-}}\NormalTok{ labels)}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{))}
+    \FunctionTok{return}\NormalTok{(}\FunctionTok{list}\NormalTok{(}\AttributeTok{metric =} \StringTok{"MSE"}\NormalTok{, }\AttributeTok{value =}\NormalTok{ err))}
+\NormalTok{\}}
+
+\CommentTok{\# Utilisation de xgb.train}
+\NormalTok{dtest }\OtherTok{\textless{}{-}} \FunctionTok{xgb.DMatrix}\NormalTok{(test}\SpecialCharTok{$}\NormalTok{data, }\AttributeTok{label =}\NormalTok{ test}\SpecialCharTok{$}\NormalTok{label, }\AttributeTok{nthread =} \DecValTok{2}\NormalTok{)}
+\NormalTok{watchlist }\OtherTok{\textless{}{-}} \FunctionTok{list}\NormalTok{(}\AttributeTok{eval =}\NormalTok{ dtest, }\AttributeTok{train =}\NormalTok{ dtrain)}
+\NormalTok{param }\OtherTok{\textless{}{-}} \FunctionTok{list}\NormalTok{(}\AttributeTok{max\_depth =} \DecValTok{2}\NormalTok{, }\AttributeTok{eta =} \DecValTok{1}\NormalTok{, }\AttributeTok{nthread =} \DecValTok{2}\NormalTok{)}
+
+\NormalTok{bst }\OtherTok{\textless{}{-}} \FunctionTok{xgb.train}\NormalTok{(param, dtrain, }\AttributeTok{nrounds =} \DecValTok{2}\NormalTok{, watchlist, logregobj, evalerror, }\AttributeTok{maximize =} \ConstantTok{FALSE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] eval-MSE:1.592293   train-MSE:1.595967 
+[2] eval-MSE:2.405194   train-MSE:2.409772 
+\end{verbatim}
+
+Les résultats obtenus ici ne sont pas bons, l'objectif de l'exemple est simplement de montrer la marche à suivre pour utiliser \texttt{xgb.train}. On voit aisément que la tâche est plus complexe puisqu'il faut sélectionner les paramètres optimaux - ici, ils sont posés au hasard.
 
 \hypertarget{illustration-sur-un-cas-ruxe9el}{%
 \subsection{Illustration sur un cas réel}\label{illustration-sur-un-cas-ruxe9el}}
+
+Interessons-nous maintenant aux cas des séries temporelles. Pour illustrer l'utilisation d'XGBoost dans ce contexte, nous avons sélectionné une base de données
 
 \hypertarget{conclusion}{%
 \section{Conclusion}\label{conclusion}}
