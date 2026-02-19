@@ -25,7 +25,7 @@
 \usepackage{hyperref}
 \hypersetup{unicode=true,
             pdftitle={Les suites d'arbres de décision appliquées aux séries temporelles},
-            pdfauthor={GRILO Cassandre; SABASHVILI Rezi; BA Adama},
+            pdfauthor={GRILO Cassandre; SABASHVILI Rezi},
             pdfkeywords={XGBoost; Série Temporelle; Apprentissage supervisé},
             pdfborder={0 0 0},
             breaklinks=true}
@@ -213,8 +213,8 @@
   \title{Les suites d'arbres de décision appliquées aux séries temporelles}
     % Processing authors
   \newcounter{nbaut}
-  \setcounter{nbaut}{3} % Nombre d'auteurs
-  \author{GRILO Cassandre \\ SABASHVILI Rezi \\ BA Adama}
+  \setcounter{nbaut}{2} % Nombre d'auteurs
+  \author{GRILO Cassandre \\ SABASHVILI Rezi}
       \date{19 February 2026}
 
  \resume{Ce projet explore l'application du boosting aux séries temporelles \newline L'étude comprend une revue bibliographique sur l'histoire et le fonctionnement de l'algorithme, une partie théorique détaillant les principes mathématiques sous-jacents, ainsi qu'une mise en œuvre pratique sous R.}
@@ -228,8 +228,6 @@
 
 \usepackage{csquotes}
 \usepackage[bottom]{footmisc}
-\usepackage{fvextra}
-\DefineVerbatimEnvironment{RChunk}{Verbatim}{breaklines=true, fontsize=\small}
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{array}
@@ -245,8 +243,8 @@
 \usepackage{makecell}
 \usepackage{xcolor}
 
-  \email{\href{mailto:cassandre.grilo@tudiant.univ-reims.fr}{\nolinkurl{cassandre.grilo@tudiant.univ-reims.fr}} \\ \href{mailto:rezi.sabashvili@etudiant.univ-reims.fr}{\nolinkurl{rezi.sabashvili@etudiant.univ-reims.fr}} \\ \href{mailto:adama.ndiaye@etudiant.univ-reims.fr}{\nolinkurl{adama.ndiaye@etudiant.univ-reims.fr}}}
-%\email{\href{mailto:cassandre.grilo@tudiant.univ-reims.fr}{\nolinkurl{cassandre.grilo@tudiant.univ-reims.fr}}\href{mailto:rezi.sabashvili@etudiant.univ-reims.fr}{\nolinkurl{rezi.sabashvili@etudiant.univ-reims.fr}}\href{mailto:adama.ndiaye@etudiant.univ-reims.fr}{\nolinkurl{adama.ndiaye@etudiant.univ-reims.fr}}}
+  \email{\href{mailto:cassandre.grilo@tudiant.univ-reims.fr}{\nolinkurl{cassandre.grilo@tudiant.univ-reims.fr}} \\ \href{mailto:rezi.sabashvili@etudiant.univ-reims.fr}{\nolinkurl{rezi.sabashvili@etudiant.univ-reims.fr}}}
+%\email{\href{mailto:cassandre.grilo@tudiant.univ-reims.fr}{\nolinkurl{cassandre.grilo@tudiant.univ-reims.fr}}\href{mailto:rezi.sabashvili@etudiant.univ-reims.fr}{\nolinkurl{rezi.sabashvili@etudiant.univ-reims.fr}}}
 \logouniv{logo_URCA.pdf}
 \logoufr{logoSEN.pdf}
 \date{19 February 2026}
@@ -295,8 +293,6 @@
 % Pandoc header
   \usepackage{csquotes}
   \usepackage[bottom]{footmisc}
-  \usepackage{fvextra}
-  \DefineVerbatimEnvironment{RChunk}{Verbatim}{breaklines=true, fontsize=\small}
   \usepackage{booktabs}
   \usepackage{longtable}
   \usepackage{array}
@@ -645,7 +641,7 @@ Pour optimiser la méthode, il est bon d'utiliser le format préférentiel de XG
 \end{Shaded}
 
 \begin{verbatim}
-[14:14:10] 6513x126 matrix with 143286 entries loaded from xgb.DMatrix
+[14:24:21] 6513x126 matrix with 143286 entries loaded from xgb.DMatrix
 \end{verbatim}
 
 \begin{Shaded}

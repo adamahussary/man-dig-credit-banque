@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2026.2.16)  19 FEB 2026 14:14
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2026.2.16)  19 FEB 2026 14:24
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -801,65 +801,12 @@ Package footmisc Info: Declaring symbol style wiley on input line 566.
 Package footmisc Info: Declaring symbol style lamport-robust on input line 577.
 Package footmisc Info: Declaring symbol style lamport* on input line 597.
 Package footmisc Info: Declaring symbol style lamport*-robust on input line 618.
-) (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/fvextra/fvextra.sty
-Package: fvextra 2025/05/29 v1.13.2 fvextra - extensions and patches for fancyvrb
-(/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/lineno/lineno.sty
-Package: lineno 2026/02/16 line numbers on paragraphs v5.7
-\linenopenalty=\count489
-\output=\toks44
-\linenoprevgraf=\count490
-\linenumbersep=\dimen278
-\linenumberwidth=\dimen279
-\c@linenumber=\count491
-\c@pagewiselinenumber=\count492
-\c@LN@truepage=\count493
-\c@internallinenumber=\count494
-\c@internallinenumbers=\count495
-\quotelinenumbersep=\dimen280
-\bframerule=\dimen281
-\bframesep=\dimen282
-\bframebox=\box67
-\@LN@amsmath@ams@eqpen=\count496
-
-LaTeX Warning: Command \@parboxrestore  has changed.
-               Check if current package is valid.
-
-)
-
-Package fvextra Warning: csquotes should be loaded after fvextra, to avoid a warning from the lineno package on input line 37.
-
-\c@FancyVerbWriteLine=\count497
-\c@FancyVerbBufferLine=\count498
-\c@FV@TrueTabGroupLevel=\count499
-\c@FV@TrueTabCounter=\count500
-\FV@TabBox@Group=\box68
-\FV@bgcolorstructbox=\box69
-\FV@TmpLength=\skip112
-\c@FV@HighlightLinesStart=\count501
-\c@FV@HighlightLinesStop=\count502
-\FV@LoopCount=\count503
-\FV@NCharsBox=\box70
-\FV@BreakIndent=\dimen283
-\FV@BreakIndentNChars=\count504
-\FV@BreakSymbolSepLeft=\dimen284
-\FV@BreakSymbolSepLeftNChars=\count505
-\FV@BreakSymbolSepRight=\dimen285
-\FV@BreakSymbolSepRightNChars=\count506
-\FV@BreakSymbolIndentLeft=\dimen286
-\FV@BreakSymbolIndentLeftNChars=\count507
-\FV@BreakSymbolIndentRight=\dimen287
-\FV@BreakSymbolIndentRightNChars=\count508
-\c@FancyVerbLineBreakLast=\count509
-\FV@LineBox=\box71
-\FV@LineIndentBox=\box72
-\c@FV@BreakBufferDepth=\count510
-\FV@LineWidth=\dimen288
 ) (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/wrapfig/wrapfig.sty
-\wrapoverhang=\dimen289
-\WF@size=\dimen290
-\c@WF@wrappedlines=\count511
-\WF@box=\box73
-\WF@everypar=\toks45
+\wrapoverhang=\dimen278
+\WF@size=\dimen279
+\c@WF@wrappedlines=\count489
+\WF@box=\box67
+\WF@everypar=\toks44
 Package: wrapfig 2003/01/31  v 3.6
 ) (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/pdflscape/pdflscape.sty
 Package: pdflscape 2025-06-23 v0.14 Display of landscape pages in PDF
@@ -873,37 +820,37 @@ Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
 Package: tabu 2019/01/11 v2.9 - flexible LaTeX tabulars (FC+tabu-fixed)
 (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/varwidth/varwidth.sty
 Package: varwidth 2009/03/30 ver 0.92;  Variable-width minipages
-\@vwid@box=\box74
-\sift@deathcycles=\count512
-\@vwid@loff=\dimen291
-\@vwid@roff=\dimen292
+\@vwid@box=\box68
+\sift@deathcycles=\count490
+\@vwid@loff=\dimen280
+\@vwid@roff=\dimen281
 )
 ==> First Aid for varwidth.sty applied!
-\c@taburow=\count513
-\tabu@nbcols=\count514
-\tabu@cnt=\count515
-\tabu@Xcol=\count516
-\tabu@alloc=\count517
-\tabu@nested=\count518
-\tabu@target=\dimen293
-\tabu@spreadtarget=\dimen294
-\tabu@naturalX=\dimen295
-\tabucolX=\dimen296
-\tabu@Xsum=\dimen297
-\extrarowdepth=\dimen298
-\abovetabulinesep=\dimen299
-\belowtabulinesep=\dimen300
-\tabustrutrule=\dimen301
-\tabu@thebody=\toks46
-\tabu@footnotes=\toks47
-\tabu@box=\box75
-\tabu@arstrutbox=\box76
-\tabu@hleads=\box77
-\tabu@vleads=\box78
-\tabu@cellskip=\skip113
+\c@taburow=\count491
+\tabu@nbcols=\count492
+\tabu@cnt=\count493
+\tabu@Xcol=\count494
+\tabu@alloc=\count495
+\tabu@nested=\count496
+\tabu@target=\dimen282
+\tabu@spreadtarget=\dimen283
+\tabu@naturalX=\dimen284
+\tabucolX=\dimen285
+\tabu@Xsum=\dimen286
+\extrarowdepth=\dimen287
+\abovetabulinesep=\dimen288
+\belowtabulinesep=\dimen289
+\tabustrutrule=\dimen290
+\tabu@thebody=\toks45
+\tabu@footnotes=\toks46
+\tabu@box=\box69
+\tabu@arstrutbox=\box70
+\tabu@hleads=\box71
+\tabu@vleads=\box72
+\tabu@cellskip=\skip112
 ) (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/threeparttable/threeparttable.sty
 Package: threeparttable 2003/06/13  v 3.0
-\@tempboxb=\box79
+\@tempboxb=\box73
 ) (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/threeparttablex/threeparttablex.sty
 Package: threeparttablex 2013/07/23 v0.3 by daleif
 (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/environ/environ.sty
@@ -911,30 +858,30 @@ Package: environ 2014/05/04 v0.3 A new way to define environments
 (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/trimspaces/trimspaces.sty
 Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
 ))
-\TPTL@width=\skip114
+\TPTL@width=\skip113
 ) (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/generic/ulem/ulem.sty
-\UL@box=\box80
-\UL@hyphenbox=\box81
-\UL@skip=\skip115
-\UL@hook=\toks48
-\UL@height=\dimen302
-\UL@pe=\count519
-\UL@pixel=\dimen303
-\ULC@box=\box82
+\UL@box=\box74
+\UL@hyphenbox=\box75
+\UL@skip=\skip114
+\UL@hook=\toks47
+\UL@height=\dimen291
+\UL@pe=\count497
+\UL@pixel=\dimen292
+\ULC@box=\box76
 Package: ulem 2019/11/18
-\ULdepth=\dimen304
+\ULdepth=\dimen293
 ) (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/makecell/makecell.sty
 Package: makecell 2009/08/03 V0.1e Managing of Tab Column Heads and Cells
-\rotheadsize=\dimen305
-\c@nlinenum=\count520
-\TeXr@lab=\toks49
+\rotheadsize=\dimen294
+\c@nlinenum=\count498
+\TeXr@lab=\toks48
 )
 Package french3.ldf Info: Setting StandardItemizeEnv=true for
 (french3.ldf)             compatibility with enumitem package,
-(french3.ldf)             reported on input line 320.
+(french3.ldf)             reported on input line 316.
 Package french3.ldf Info: Setting StandardEnumerateEnv=true for
 (french3.ldf)             compatibility with enumitem package,
-(french3.ldf)             reported on input line 320.
+(french3.ldf)             reported on input line 316.
 Package csquotes Info: Checking for multilingual support...
 Package csquotes Info: ... found 'babel' package.
 Package csquotes Info: Adjusting default style.
@@ -945,31 +892,31 @@ Package babel Info: 'french' activates 'french' shorthands.
 )
 \openout1 = `Rapport_XGBoost.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 320.
-LaTeX Font Info:    ... okay on input line 320.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 320.
-LaTeX Font Info:    ... okay on input line 320.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 320.
-LaTeX Font Info:    ... okay on input line 320.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 320.
-LaTeX Font Info:    ... okay on input line 320.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 320.
-LaTeX Font Info:    ... okay on input line 320.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 320.
-LaTeX Font Info:    ... okay on input line 320.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 320.
-LaTeX Font Info:    ... okay on input line 320.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 320.
-LaTeX Font Info:    ... okay on input line 320.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 320.
-LaTeX Font Info:    ... okay on input line 320.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 316.
+LaTeX Font Info:    ... okay on input line 316.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 316.
+LaTeX Font Info:    ... okay on input line 316.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 316.
+LaTeX Font Info:    ... okay on input line 316.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 316.
+LaTeX Font Info:    ... okay on input line 316.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 316.
+LaTeX Font Info:    ... okay on input line 316.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 316.
+LaTeX Font Info:    ... okay on input line 316.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 316.
+LaTeX Font Info:    ... okay on input line 316.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 316.
+LaTeX Font Info:    ... okay on input line 316.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 316.
+LaTeX Font Info:    ... okay on input line 316.
 (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
 (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
-Package hyperref Info: Link coloring OFF on input line 320.
+Package hyperref Info: Link coloring OFF on input line 316.
 (./Rapport_XGBoost.out) (./Rapport_XGBoost.out)
 \@outlinefile=\write5
 \openout5 = `Rapport_XGBoost.out'.
@@ -1018,7 +965,7 @@ Package caption Info: End \AtBeginDocument code.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Info: Redefining \degres on input line 320.
+LaTeX Info: Redefining \degres on input line 316.
 Package biblatex Info: Trying to load language 'french'...
 Package biblatex Info: ... file 'french.lbx' found.
 (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/biblatex/lbx/french.lbx
@@ -1032,87 +979,87 @@ Package biblatex Info: Automatic encoding selection.
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'Rapport_XGBoost.bbl' found.
 (./Rapport_XGBoost.bbl)
-Package biblatex Info: Reference section=0 on input line 320.
-Package biblatex Info: Reference segment=0 on input line 320.
-\c@lemme=\count521
-\c@theoreme=\count522
-\c@corollaire=\count523
-\c@propriete=\count524
-\c@proprietes=\count525
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 335.
+Package biblatex Info: Reference section=0 on input line 316.
+Package biblatex Info: Reference segment=0 on input line 316.
+\c@lemme=\count499
+\c@theoreme=\count500
+\c@corollaire=\count501
+\c@propriete=\count502
+\c@proprietes=\count503
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 331.
 (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 335.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 331.
 (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 335.
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 331.
 (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 335.
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 331.
 (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 335.
+(Font)              <10.95> on input line 331.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 335.
+(Font)              <8> on input line 331.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 335.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 335.
+(Font)              <6> on input line 331.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 331.
 (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 335.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 331.
 (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 
 LaTeX Font Warning: Font shape `T1/lmr/bx/sc' undefined
-(Font)              using `T1/lmr/bx/n' instead on input line 335.
+(Font)              using `T1/lmr/bx/n' instead on input line 331.
 
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <14.4> on input line 335.
+(Font)              <14.4> on input line 331.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 335.
+(Font)              <10> on input line 331.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 335.
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 335.
+(Font)              <7> on input line 331.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 331.
 (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-Overfull \hbox (12.0pt too wide) in paragraph at lines 335--335
+Overfull \hbox (12.0pt too wide) in paragraph at lines 331--331
 [] 
  []
 
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 335.
+(Font)              <5> on input line 331.
 
-Underfull \hbox (badness 1286) in paragraph at lines 335--335
+Underfull \hbox (badness 1286) in paragraph at lines 331--331
 \T1/lmr/bx/n/8 Finalisé le : \T1/lmr/m/n/8 19 Fe-bruary
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 335--335
+Underfull \hbox (badness 10000) in paragraph at lines 331--331
 
  []
 
-LaTeX Font Info:    Trying to load font information for U+fontawesomeone on input line 335.
+LaTeX Font Info:    Trying to load font information for U+fontawesomeone on input line 331.
 (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/fontawesome/ufontawesomeone.fd
 File: ufontawesomeone.fd 2016/05/22 Font definitions for U/fontawesomeone.
 )
-LaTeX Font Info:    Trying to load font information for U+fontawesomethree on input line 335.
+LaTeX Font Info:    Trying to load font information for U+fontawesomethree on input line 331.
 (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/fontawesome/ufontawesomethree.fd
 File: ufontawesomethree.fd 2016/05/22 Font definitions for U/fontawesomethree.
 )
-Overfull \hbox (7.16568pt too wide) in paragraph at lines 335--335
+Overfull \hbox (7.16568pt too wide) in paragraph at lines 331--331
 [][] 
  []
 
 (./Rapport_XGBoost.toc
-<fond_a4_sen_3.pdf, id=85, 597.432pt x 845.07718pt>
+<fond_a4_sen_3.pdf, id=84, 597.432pt x 845.07718pt>
 File: fond_a4_sen_3.pdf Graphic file (type pdf)
 <use fond_a4_sen_3.pdf>
 Package pdftex.def Info: fond_a4_sen_3.pdf  used on input line 18.
@@ -1124,57 +1071,57 @@ Package pdftex.def Info: fond_a4_sen_3.pdf  used on input line 18.
 \openout6 = `Rapport_XGBoost.toc'.
 
 [2] [3]
-<../figures/exemple.png, id=136, 950.55125pt x 432.61626pt>
+<../figures/exemple.png, id=135, 950.55125pt x 432.61626pt>
 File: ../figures/exemple.png Graphic file (type png)
 <use ../figures/exemple.png>
-Package pdftex.def Info: ../figures/exemple.png  used on input line 418.
+Package pdftex.def Info: ../figures/exemple.png  used on input line 414.
 (pdftex.def)             Requested size: 483.69687pt x 220.14288pt.
-LaTeX Font Info:    Trying to load font information for T1+lmss on input line 422.
+LaTeX Font Info:    Trying to load font information for T1+lmss on input line 418.
 (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/lm/t1lmss.fd
 File: t1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) [4{/Users/cassandre/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/Users/cassandre/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{/Users/cassandre/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}{/Users/cassandre/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}] [5 <../figures/exemple.png>]
-<../figures/exempleboosting.png, id=176, 681.54625pt x 707.64375pt>
+<../figures/exempleboosting.png, id=175, 681.54625pt x 707.64375pt>
 File: ../figures/exempleboosting.png Graphic file (type png)
 <use ../figures/exempleboosting.png>
-Package pdftex.def Info: ../figures/exempleboosting.png  used on input line 458.
+Package pdftex.def Info: ../figures/exempleboosting.png  used on input line 454.
 (pdftex.def)             Requested size: 241.84843pt x 251.11272pt.
 [6 <../figures/exempleboosting.png>]
-Overfull \hbox (7.45709pt too wide) in paragraph at lines 511--525
+Overfull \hbox (7.45709pt too wide) in paragraph at lines 507--521
  [][] 
  []
 
 [7]
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10.95> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 541.
-LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line 545.
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 537.
+LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line 541.
 (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/lm/ts1lmtt.fd
 File: ts1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) [8{/Users/cassandre/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}] [9]
-<../figures/pres.png, id=222, 1662.21pt x 1196.47pt>
+<../figures/pres.png, id=220, 1662.21pt x 1196.47pt>
 File: ../figures/pres.png Graphic file (type png)
 <use ../figures/pres.png>
-Package pdftex.def Info: ../figures/pres.png  used on input line 726.
+Package pdftex.def Info: ../figures/pres.png  used on input line 722.
 (pdftex.def)             Requested size: 362.77264pt x 261.1247pt.
 [10]
-<../figures/comp.png, id=237, 1662.21pt x 1196.47pt>
+<../figures/comp.png, id=236, 1662.21pt x 1196.47pt>
 File: ../figures/comp.png Graphic file (type png)
 <use ../figures/comp.png>
-Package pdftex.def Info: ../figures/comp.png  used on input line 766.
+Package pdftex.def Info: ../figures/comp.png  used on input line 762.
 (pdftex.def)             Requested size: 386.95897pt x 278.52327pt.
 [11 <../figures/pres.png>] [12 <../figures/comp.png>] [13]
-Underfull \vbox (badness 10000) detected at line 927
+Underfull \vbox (badness 10000) detected at line 923
  []
 
 
-Underfull \vbox (badness 10000) detected at line 927
+Underfull \vbox (badness 10000) detected at line 923
  []
 
 [14] [15]
-Underfull \vbox (badness 10000) detected at line 1033
+Underfull \vbox (badness 10000) detected at line 1029
  []
 
 
-Underfull \vbox (badness 10000) detected at line 1033
+Underfull \vbox (badness 10000) detected at line 1029
  []
 
 [16] [17] [18] 
@@ -1194,18 +1141,18 @@ Package logreq Info: Writing requests to 'Rapport_XGBoost.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 28838 strings out of 469494
- 505013 string characters out of 5467841
- 1364843 words of memory out of 5000000
- 56988 multiletter control sequences out of 15000+600000
+ 27591 strings out of 469494
+ 479413 string characters out of 5467841
+ 1334224 words of memory out of 5000000
+ 55749 multiletter control sequences out of 15000+600000
  714103 words of font info for 103 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 90i,13n,97p,846b,2315s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,13n,97p,846b,2287s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/fontawesome/FontAwesome.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx8.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmcsc10.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmex10.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi10.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi6.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi8.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr10.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr5.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr8.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr9.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmri10.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmss10.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy8.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtk10.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtti10.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on Rapport_XGBoost.pdf (18 pages, 1336395 bytes).
+Output written on Rapport_XGBoost.pdf (18 pages, 1336329 bytes).
 PDF statistics:
- 418 PDF objects out of 1000 (max. 8388607)
- 336 compressed objects within 4 object streams
+ 417 PDF objects out of 1000 (max. 8388607)
+ 335 compressed objects within 4 object streams
  76 named destinations out of 1000 (max. 500000)
  154 words of extra memory for PDF output out of 10000 (max. 10000000)
 

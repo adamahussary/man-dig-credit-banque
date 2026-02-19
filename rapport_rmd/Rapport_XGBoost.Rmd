@@ -11,11 +11,9 @@ title: "Les suites d'arbres de décision appliquées aux séries temporelles"
 author: 
   - GRILO Cassandre
   - SABASHVILI Rezi
-  - BA Adama
 email: 
   - cassandre.grilo@tudiant.univ-reims.fr
   - rezi.sabashvili@etudiant.univ-reims.fr
-  - adama.ndiaye@etudiant.univ-reims.fr
 date: "`r format(Sys.time(), '%d %B %Y')`"
 abstract: "Ce projet explore l'application du boosting aux séries temporelles \\newline L'étude comprend une revue bibliographique sur l’histoire et le fonctionnement de l’algorithme, une partie théorique détaillant les principes mathématiques sous-jacents, ainsi qu’une mise en œuvre pratique sous R."
 keywords:
