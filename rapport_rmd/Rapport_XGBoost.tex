@@ -215,7 +215,7 @@
   \newcounter{nbaut}
   \setcounter{nbaut}{3} % Nombre d'auteurs
   \author{GRILO Cassandre \\ SABASHVILI Rezi \\ BA Adama}
-      \date{17 February 2026}
+      \date{19 February 2026}
 
  \resume{Ce projet explore l'application du boosting aux séries temporelles \newline L'étude comprend une revue bibliographique sur l'histoire et le fonctionnement de l'algorithme, une partie théorique détaillant les principes mathématiques sous-jacents, ainsi qu'une mise en œuvre pratique sous R.}
  \keywords{XGBoost, Série Temporelle, Apprentissage supervisé.}
@@ -246,7 +246,7 @@
 %\email{\href{mailto:cassandre.grilo@tudiant.univ-reims.fr}{\nolinkurl{cassandre.grilo@tudiant.univ-reims.fr}}\href{mailto:rezi.sabashvili@etudiant.univ-reims.fr}{\nolinkurl{rezi.sabashvili@etudiant.univ-reims.fr}}\href{mailto:adama.ndiaye@etudiant.univ-reims.fr}{\nolinkurl{adama.ndiaye@etudiant.univ-reims.fr}}}
 \logouniv{logo_URCA.pdf}
 \logoufr{logoSEN.pdf}
-\date{17 February 2026}
+\date{19 February 2026}
 \diplome{Master Statistique pour l'Évaluation et la Prévision, 2\up{ème} année}
 \anac{2025-2026}
 \module{Apprentissage non supervisé}
@@ -376,16 +376,31 @@ Dans cette partie, nous amenons les outils théoriques de compréhension de la m
 \hypertarget{arbre-de-duxe9cision}{%
 \subsection{Arbre de décision}\label{arbre-de-duxe9cision}}
 
-Dans ce premier paragraphe, nous expliquons les bases mathématiques des arbres de décision, un exemple d'arbre de décision est présenté en fin de paragraphe, à la Figure \ref{fig:exemple}. Ce paragraphe se base sur les références \textcite{regnault_arbre_decision} et \textcite{springer2017}.
+Dans ce premier paragraphe, nous expliquons les bases mathématiques des arbres de décision. Ce paragraphe se base sur les références \textcite{regnault_arbre_decision} et \textcite{springer2017}.
 Un arbre de décision est une classe de méthodes d'apprentissage supervisé applicable à des problèmes de régression ou de classification selon la nature, respectivement quantitative ou qualitative, de la variable à prédire.
 Le processus consiste en la découpe de l'espace de prédiction en rectangles (c'est-à-dire, selon un axe à la fois), en sous-ensembles d'individus avec un comportement homogène de la variable cible.
 Lorsque la variable cible est quantitative\footnote{Lorsque la variable cible est qualitative, les découpes successives s'effectuent selon différents critères de découpage, comme l'indice de Gini ou encore l'entrope de Shannon, que nous n'exposerons pas ici. Le résultat obtenu correspond à l'occurrence la plus présente dans la région déterminée.}, comme dans les séries temporelles, les découpes successives s'effectuent en fonction de l'erreur quadratique, que l'on cherche à réduire le plus possible et qui est définie comme suit :
 
 Soit \(X_n = (X_1^n, \dots, X_p^n,Y^n)\), une suite d'observation de \(p+1\) variables dont on cherche à expliquer la dernière en fonction des \(p\) autres, id est \(Y\) en fonction de \(X_1,\dots,X_p\) et soit \(R_1,\dots,R_J\), une partition de l'espace de prévision. L'erreur quadratique s'écrit : \(EQ(R_1,\dots,R_J) = \sum_{j=1}^J\sum_{i\in R_j}(y_i-\hat y_j)^2\)
 
-Une fois l'ensemble des découpes effectué, le modèle construit est appelé arbre de décision et permer de prédire la valeur de la variable cible.
+Une fois l'ensemble des découpes effectué, le modèle construit est appelé arbre de décision et permet de prédire la valeur de la variable cible.
 
 Dans le cas d'une prévision quantitiative, le résultat obtenu correpsond à la moyenne de la variable exogène de la région déterminée.
+
+Un exemple d'arbre de décision est présenté à la Figure \ref{fig:exemple}.
+
+\begin{figure}[H]
+
+{\centering \includegraphics[width=1\linewidth]{../figures/exemple} 
+
+}
+
+\caption{Exemple d'arbre de prédiciton}\label{fig:exemple}
+\end{figure}
+
+\textbf{Source :} \textcite{springer2017} p304-305.\\
+\textbf{Cohorte :} Jeu de donnnées Hitters.\\
+\textbf{Lecture :} À droite un exemple de division, à gauche l'arbre correspondant.
 
 Mathématiquement, pour \(X = (X_1,\dots,X_p)\), le vecteur des variables explicatives, on écrit l'abre de décision \(f\) comme suit : \[f(X)= \sum_{m=1}^Mc_m.1_{(X\in R_m)} \] où \(M\) est le nombre total de régions \(R\) et \(c_m\) la moyenne des observations de la variable \(Y\) sur le jeu d'entrainement dans la région \(R_m\).
 
@@ -404,14 +419,8 @@ L'arbre est créé sur un jeu d'apprentissage et testé sur un jeu de données d
 \end{Shaded}
 
 \textbf{Algorithme 1:} Définition d'un arbre de décision.\\
-\textbf{Source :} \textcite{regnault_arbre_decision}\\
+\textbf{Source :} \textcite{regnault_arbre_decision}.\\
 \textbf{Lecture :} Algorithme qui partitionne l'espace de départ selon l'erreur quadratique.
-
-\begin{center}\includegraphics[width=1\linewidth]{../figures/exemple} \end{center}
-
-\textbf{Source :} \textcite{springer2017} p304-305\\
-\textbf{Cohorte :} Jeu de donnnées Hitters.\\
-\textbf{Lecture :} À droite un exemple de division, à gauche l'arbre correspondant.
 
 L'interprétation des arbres de décision est facile, ils permettent de gérer les valeurs manquantes, et prennent en charge les variables qualitatives aussi bien que quantitative de façon plutôt efficace (si tant est qu'on les élague\footnote{Un arbre trop profond est sur-adapté aux données, son biais est faible mais sa variance est très élevée, il vaut donc mieux se cantonner aux arbres plus petits. Pour éviter de perdre certaines coupures qui pourraient arriver tardivement, on fait grandir l'arbre jusqu'à ce qu'il soit très grand puis on l'élague pour récupérer le sous-arbre le plus efficace.}), leur prédiction est rarement optimum et ils ont une trop grande variabilité (un petit changement dans la base d'apprentissage peut aboutir à un arbre totalement différent).
 C'est pourquoi ils sont rarement utilisés en l'état. Le boosting est l'une des méthodes visant à palier ces inconvénients.
@@ -437,18 +446,19 @@ Le premier arbre est construit selon la méthode présentée dans le paragraphe 
 \end{Shaded}
 
 \textbf{Algorithme 2 :} Fonctionnement du boosting.\\
-\textbf{Source :} \textcite{springer2017}
+\textbf{Source :} \textcite{springer2017}.\\
+\textbf{Lecture :} Algorithme qui crée la suite d'arbres de décision selon la méthode du boosting.
 
 \begin{figure}[H]
 
-{\centering \includegraphics[width=0.5\linewidth]{../figures/exempleboosting} 
+{\centering \includegraphics[width=0.4\linewidth]{../figures/exempleboosting} 
 
 }
 
 \caption{Fonctionnement du boosting}\label{fig:exempleboost}
 \end{figure}
 
-\textbf{Source :} \textcite{robert_bagging}\\
+\textbf{Source :} \textcite{robert_bagging}.\\
 \textbf{Lecture :} Schématisation de l'algorithme.
 
 Mathématiquement, cela revient à écrire le boosting sous la forme \(\hat f(x) = \sum_{b=1}^B\eta.\hat f_b(x)\) où \(x\) est le vecteur des variables explicatives, \(\eta\) est le taux d'apprentissage, \(\hat f(x)\) l'arbre de décision à l'itération \(b\) et \(B\) le nombre d'arbres.
@@ -584,7 +594,7 @@ Predicted   0   1
         1  22 763
 \end{verbatim}
 
-Cette façon de faire simplifie grandement l'utilisation du package, les connaissances mathématiques ne sont pas nécessaires puisque tout est géré en interne par la fonction xgboost, et les résultats sont très satisfaisants avec 97.8274364\% d'e bonne réponse d'accuracy.
+Cette façon de faire simplifie grandement l'utilisation du package, les connaissances mathématiques ne sont pas nécessaires puisque tout est géré en interne par la fonction xgboost, et les résultats sont très satisfaisants avec 97.83\% d'accuracy.
 
 \hypertarget{dmatrix}{%
 \subsubsection{DMatrix}\label{dmatrix}}
@@ -631,7 +641,7 @@ Pour optimiser la méthode, il est bon d'utiliser le format préférentiel de XG
 \end{Shaded}
 
 \begin{verbatim}
-[10:51:07] 6513x126 matrix with 143286 entries loaded from xgb.DMatrix
+[11:08:01] 6513x126 matrix with 143286 entries loaded from xgb.DMatrix
 \end{verbatim}
 
 \begin{Shaded}
@@ -670,7 +680,54 @@ Les résultats obtenus ici ne sont pas bons, l'objectif de l'exemple est simplem
 \hypertarget{illustration-sur-un-cas-ruxe9el}{%
 \subsection{Illustration sur un cas réel}\label{illustration-sur-un-cas-ruxe9el}}
 
-Interessons-nous maintenant aux cas des séries temporelles. Pour illustrer l'utilisation d'XGBoost dans ce contexte, nous avons sélectionné une base de données
+\hypertarget{provenance-et-pruxe9paration-des-donnuxe9es}{%
+\subsubsection{Provenance et préparation des données}\label{provenance-et-pruxe9paration-des-donnuxe9es}}
+
+Pour illustrer les performances de l'algorithme XGBoost, nous avons constitué un jeu de données hybride mêlant relevés météorologiques réels et données de flux de commandes.
+
+Les données météorologiques ont été extraites via l'API \textbf{NASA POWER} (Projet \emph{Prediction of Worldwide Energy Resources}), en utilisant le package \texttt{nasapower} sous R. Nous avons ciblé les coordonnées géographiques de la ville de Reims (Latitude : 49.25, Longitude : 4.03) sur une période s'étendant du 1er janvier 2015 à février 2026. Les variables récupérées sont :
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{T2M\_MAX / MIN / MOY} : Températures à 2 mètres (maximale, minimale et moyenne).
+\item
+  \textbf{PRECTOTCORR} : Précipitations totales corrigées.
+\end{itemize}
+
+Initialement récupérées au pas de temps journalier, les données ont été agrégées mensuellement (somme pour les précipitations, moyenne pour les températures) afin de correspondre au rythme de gestion des stocks d'une entreprise. À ces données exogènes, nous avons adjoint des variables internes de gestion : un quota de production et un prix de vente unitaire, ainsi qu'une variable cible simulée représentant les ventes de bouteilles (en cols), corrélée à la saisonnalité et aux variations thermiques.
+
+\hypertarget{protocole-de-moduxe9lisation}{%
+\subsubsection{Protocole de modélisation}\label{protocole-de-moduxe9lisation}}
+
+Conformément à l'approche à « deux niveaux » décrite précédemment, nous avons enrichi notre base par une étape d'ingénierie des caractéristiques (\emph{feature engineering}) :
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Niveau temporel (Lags)} : Création de variables de retard à \(t-1\) et \(t-12\) pour capturer l'autocorrélation et la saisonnalité annuelle.
+\item
+  \textbf{Niveau exogène} : Intégration des données météo et des variables économiques (prix, quota).
+\end{itemize}
+
+Le modèle a été entraîné sur la période 2015-2023 et testé sur l'année 2024. Pour éviter les instabilités de certaines surcouches de packages, nous avons utilisé l'interface native de \texttt{xgboost} avec une structure de données \texttt{DMatrix}.
+
+\hypertarget{analyse-des-ruxe9sultats}{%
+\subsubsection{Analyse des résultats}\label{analyse-des-ruxe9sultats}}
+
+Les performances obtenues lors de la phase de validation sont présentées à la Figure \ref{fig:pres} et détaillées ci-après.
+
+\begin{figure}[H]
+
+{\centering \includegraphics[width=0.75\linewidth]{../figures/pres} 
+
+}
+
+\caption{Validation de la prédiction XGBoost sur le cas réel}\label{fig:pres}
+\end{figure}
+
+\textbf{Cohorte :} Jeu de données NASA POWER.\\
+\textbf{Lecture :} Le prédiction d'XGBoost est très fidèle aux données réelles.
 
 \hypertarget{conclusion}{%
 \section{Conclusion}\label{conclusion}}

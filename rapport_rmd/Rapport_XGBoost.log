@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2026.2.16)  17 FEB 2026 10:51
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2026.2.16)  19 FEB 2026 11:08
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1024,7 +1024,7 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <5> on input line 329.
 
 Underfull \hbox (badness 1286) in paragraph at lines 329--329
-\T1/lmr/bx/n/8 Finalisé le : \T1/lmr/m/n/8 17 Fe-bruary
+\T1/lmr/bx/n/8 Finalisé le : \T1/lmr/m/n/8 19 Fe-bruary
  []
 
 
@@ -1048,7 +1048,7 @@ Overfull \hbox (7.16568pt too wide) in paragraph at lines 329--329
 <fond_a4_sen_3.pdf, id=68, 597.432pt x 845.07718pt>
 File: fond_a4_sen_3.pdf Graphic file (type pdf)
 <use fond_a4_sen_3.pdf>
-Package pdftex.def Info: fond_a4_sen_3.pdf  used on input line 14.
+Package pdftex.def Info: fond_a4_sen_3.pdf  used on input line 17.
 (pdftex.def)             Requested size: 597.55817pt x 845.04932pt.
 [1
 
@@ -1056,37 +1056,38 @@ Package pdftex.def Info: fond_a4_sen_3.pdf  used on input line 14.
 \tf@toc=\write6
 \openout6 = `Rapport_XGBoost.toc'.
 
-[2]
-
-LaTeX Warning: Reference `fig:exemple' on page 3 undefined on input line 379.
-
-[3]
-<../figures/exemple.png, id=112, 950.55125pt x 432.61626pt>
+[2] [3]
+<../figures/exemple.png, id=115, 950.55125pt x 432.61626pt>
 File: ../figures/exemple.png Graphic file (type png)
 <use ../figures/exemple.png>
-Package pdftex.def Info: ../figures/exemple.png  used on input line 410.
+Package pdftex.def Info: ../figures/exemple.png  used on input line 394.
 (pdftex.def)             Requested size: 483.69687pt x 220.14288pt.
-[4{/Users/cassandre/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/Users/cassandre/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{/Users/cassandre/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}{/Users/cassandre/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}] [5 <../figures/exemple.png>]
-<../figures/exempleboosting.png, id=152, 681.54625pt x 707.64375pt>
-File: ../figures/exempleboosting.png Graphic file (type png)
-<use ../figures/exempleboosting.png>
-Package pdftex.def Info: ../figures/exempleboosting.png  used on input line 444.
-(pdftex.def)             Requested size: 241.84843pt x 251.11272pt.
-LaTeX Font Info:    Trying to load font information for T1+lmss on input line 448.
+LaTeX Font Info:    Trying to load font information for T1+lmss on input line 398.
 (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/lm/t1lmss.fd
 File: t1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-) [6 <../figures/exempleboosting.png>]
-Overfull \hbox (7.45709pt too wide) in paragraph at lines 497--511
+) [4{/Users/cassandre/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/Users/cassandre/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{/Users/cassandre/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}{/Users/cassandre/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc} <../figures/exemple.png>]
+<../figures/exempleboosting.png, id=144, 681.54625pt x 707.64375pt>
+File: ../figures/exempleboosting.png Graphic file (type png)
+<use ../figures/exempleboosting.png>
+Package pdftex.def Info: ../figures/exempleboosting.png  used on input line 454.
+(pdftex.def)             Requested size: 193.47578pt x 200.88153pt.
+[5] [6 <../figures/exempleboosting.png>]
+Overfull \hbox (7.45709pt too wide) in paragraph at lines 507--521
  [][] 
  []
 
-[7]
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10.95> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 527.
-LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line 531.
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 537.
+LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line 541.
 (/Users/cassandre/Library/TinyTeX/texmf-dist/tex/latex/lm/ts1lmtt.fd
 File: ts1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-) [8{/Users/cassandre/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}] [9] [10] [11] 
+) [7] [8{/Users/cassandre/Library/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}] [9]
+<../figures/pres.png, id=202, 1662.21pt x 1196.47pt>
+File: ../figures/pres.png Graphic file (type png)
+<use ../figures/pres.png>
+Package pdftex.def Info: ../figures/pres.png  used on input line 722.
+(pdftex.def)             Requested size: 362.77264pt x 261.1247pt.
+[10] [11 <../figures/pres.png>] [12] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
 (./Rapport_XGBoost.aux)
  ***********
@@ -1096,9 +1097,6 @@ L3 programming layer <2026-01-19>
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
-
-LaTeX Warning: There were undefined references.
-
 Package rerunfilecheck Info: File `Rapport_XGBoost.out' has not changed.
 (rerunfilecheck)             Checksum: CCB6EA52335BF81453E61B6A254FF695;1652.
 Package logreq Info: Writing requests to 'Rapport_XGBoost.run.xml'.
@@ -1106,18 +1104,18 @@ Package logreq Info: Writing requests to 'Rapport_XGBoost.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 27366 strings out of 469494
- 474687 string characters out of 5467841
- 1327392 words of memory out of 5000000
- 55561 multiletter control sequences out of 15000+600000
+ 27388 strings out of 469494
+ 475206 string characters out of 5467841
+ 1327737 words of memory out of 5000000
+ 55574 multiletter control sequences out of 15000+600000
  713798 words of font info for 102 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  90i,13n,97p,846b,2287s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/fontawesome/FontAwesome.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx8.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmcsc10.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmex10.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi10.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi6.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi8.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr10.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr5.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr8.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr9.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmri10.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmss10.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy8.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtk10.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtti10.pfb></Users/cassandre/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on Rapport_XGBoost.pdf (11 pages, 1033555 bytes).
+Output written on Rapport_XGBoost.pdf (12 pages, 1149827 bytes).
 PDF statistics:
- 331 PDF objects out of 1000 (max. 8388607)
- 262 compressed objects within 3 object streams
- 51 named destinations out of 1000 (max. 500000)
- 112 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 349 PDF objects out of 1000 (max. 8388607)
+ 277 compressed objects within 3 object streams
+ 60 named destinations out of 1000 (max. 500000)
+ 117 words of extra memory for PDF output out of 10000 (max. 10000000)
 

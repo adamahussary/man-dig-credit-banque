@@ -72,7 +72,7 @@ knit_theme$set("moe")
 Dans cette partie, nous amenons les outils théoriques de compréhension de la méthode XGBoost. On commencera par comprendre ce qu'est un arbre de décision, comment ça fonctionne et quels sont ses limites, nous verrons ensuite comment l'algorithme du boosting est construit à partir de ces même arbres. Enfin, un paragraphe consacré aux séries temporelles viendra conclure cette partie. 
 
 ## Arbre de décision
-Dans ce premier paragraphe, nous expliquons les bases mathématiques des arbres de décision, un exemple d'arbre de décision est présenté en fin de paragraphe, à la Figure \@ref(fig:exemple). Ce paragraphe se base sur les références @regnault_arbre_decision et @springer2017.
+Dans ce premier paragraphe, nous expliquons les bases mathématiques des arbres de décision. Ce paragraphe se base sur les références @regnault_arbre_decision et @springer2017.
 Un arbre de décision est une classe de méthodes d'apprentissage supervisé applicable à des problèmes de régression ou de classification selon la nature, respectivement quantitative ou qualitative, de la variable à prédire. 
 Le processus consiste en la découpe de l'espace de prédiction en rectangles (c'est-à-dire, selon un axe à la fois), en sous-ensembles d'individus avec un comportement homogène de la variable cible. 
 Lorsque la variable cible est quantitative[^commentaire1], comme dans les séries temporelles, les découpes successives s'effectuent en fonction de l'erreur quadratique, que l'on cherche à réduire le plus possible et qui est définie comme suit :
@@ -80,11 +80,20 @@ Lorsque la variable cible est quantitative[^commentaire1], comme dans les série
 Soit $X_n = (X_1^n, \dots, X_p^n,Y^n)$, une suite d'observation de $p+1$ variables dont on cherche à expliquer la dernière en fonction des $p$ autres, id est $Y$ en fonction de $X_1,\dots,X_p$ et soit $R_1,\dots,R_J$, une partition de l'espace de prévision. L'erreur quadratique s'écrit : $EQ(R_1,\dots,R_J) = \sum_{j=1}^J\sum_{i\in R_j}(y_i-\hat y_j)^2$ 
 
 
-Une fois l'ensemble des découpes effectué, le modèle construit est appelé arbre de décision et permer de prédire la valeur de la variable cible. 
-
-[^commentaire1]: Lorsque la variable cible est qualitative, les découpes successives s'effectuent selon différents critères de découpage, comme l'indice de Gini ou encore l'entrope de Shannon, que nous n'exposerons pas ici. Le résultat obtenu correspond à l'occurrence la plus présente dans la région déterminée. 
+Une fois l'ensemble des découpes effectué, le modèle construit est appelé arbre de décision et permet de prédire la valeur de la variable cible. 
 
 Dans le cas d'une prévision quantitiative, le résultat obtenu correpsond à la moyenne de la variable exogène de la région déterminée. 
+
+Un exemple d'arbre de décision est présenté à la Figure \@ref(fig:exemple).
+
+```{r exemple, fig.cap = "Exemple d'arbre de prédiciton", out.width="100%", fig.align='center', fig.pos='H'}
+knitr::include_graphics(path = "../figures/exemple.png")
+```
+__Source :__ @springer2017 p304-305.  
+__Cohorte :__ Jeu de donnnées Hitters.  
+__Lecture :__ À droite un exemple de division, à gauche l'arbre correspondant.  
+
+[^commentaire1]: Lorsque la variable cible est qualitative, les découpes successives s'effectuent selon différents critères de découpage, comme l'indice de Gini ou encore l'entrope de Shannon, que nous n'exposerons pas ici. Le résultat obtenu correspond à l'occurrence la plus présente dans la région déterminée. 
 
 Mathématiquement, pour $X = (X_1,\dots,X_p)$, le vecteur des variables explicatives, on écrit l'abre de décision $f$ comme suit : $$f(X)= \sum_{m=1}^Mc_m.1_{(X\in R_m)} $$ où $M$ est le nombre total de régions $R$ et $c_m$ la moyenne des observations de la variable $Y$ sur le jeu d'entrainement dans la région $R_m$.
 
@@ -100,18 +109,12 @@ Tant que les critères d’arrêt ne sont pas satisfaits :
 Fin tant que
 ```
 __Algorithme 1:__ Définition d'un arbre de décision.  
-__Source :__ @regnault_arbre_decision    
+__Source :__ @regnault_arbre_decision.    
 __Lecture :__ Algorithme qui partitionne l'espace de départ selon l'erreur quadratique. 
-
-```{r exemple, fig.pos = "Exemple d'arbre de prédiciton", out.width="100%", fig.align='center', fig.pos='H'}
-knitr::include_graphics(path = "../figures/exemple.png")
-```
-__Source :__ @springer2017 p304-305  
-__Cohorte :__ Jeu de donnnées Hitters.  
-__Lecture :__ À droite un exemple de division, à gauche l'arbre correspondant.   
 
 L'interprétation des arbres de décision est facile, ils permettent de gérer les valeurs manquantes, et prennent en charge les variables qualitatives aussi bien que quantitative de façon plutôt efficace (si tant est qu'on les élague[^commentaire2]), leur prédiction est rarement optimum et ils ont une trop grande variabilité (un petit changement dans la base d'apprentissage peut aboutir à un arbre totalement différent). 
 C'est pourquoi ils sont rarement utilisés en l'état. Le boosting est l'une des méthodes visant à palier ces inconvénients. 
+
 
 [^commentaire2]: Un arbre trop profond est sur-adapté aux données, son biais est faible mais sa variance est très élevée, il vaut donc mieux se cantonner aux arbres plus petits. Pour éviter de perdre certaines coupures qui pourraient arriver tardivement, on fait grandir l'arbre jusqu'à ce qu'il soit très grand puis on l'élague pour récupérer le sous-arbre le plus efficace. 
 
@@ -131,12 +134,13 @@ Pour b = 1,…, B :
 Fin Pour
 ```
 __Algorithme 2 :__ Fonctionnement du boosting.  
-__Source :__ @springer2017  
+__Source :__ @springer2017.  
+__Lecture :__ Algorithme qui crée la suite d'arbres de décision selon la méthode du boosting.  
 
 ```{r exempleboost, fig.cap = "Fonctionnement du boosting",  out.width="50%", fig.align='center', fig.pos='H'}
 knitr::include_graphics(path = "../figures/exempleboosting.png")
 ```
-__Source :__ @robert_bagging  
+__Source :__ @robert_bagging.    
 __Lecture :__ Schématisation de l'algorithme.  
 
 Mathématiquement, cela revient à écrire le boosting sous la forme $\hat f(x) = \sum_{b=1}^B\eta.\hat f_b(x)$ où $x$ est le vecteur des variables explicatives, $\eta$ est le taux d'apprentissage, $\hat f(x)$ l'arbre de décision à l'itération $b$ et $B$ le nombre d'arbres. 
@@ -242,7 +246,7 @@ mean(pred_label == test$label)
 table(Predicted = pred_label, Actual = test$label)
 ```
 
-Cette façon de faire simplifie grandement l'utilisation du package, les connaissances mathématiques ne sont pas nécessaires puisque tout est géré en interne par la fonction xgboost, et les résultats sont très satisfaisants avec `r mean(pred_label == test$label)*100`% d'e bonne réponse d'accuracy.
+Cette façon de faire simplifie grandement l'utilisation du package, les connaissances mathématiques ne sont pas nécessaires puisque tout est géré en interne par la fonction xgboost, et les résultats sont très satisfaisants avec `r round(mean(pred_label == test$label)*100,2)`% d'accuracy.  
 
 ### DMatrix
 Pour optimiser la méthode, il est bon d'utiliser le format préférentiel de XGBoost, la `DMatrix`. Elle permet d'utiliser la fonction `xgb.train` et de sélectionner les paramètres.
@@ -276,15 +280,16 @@ dtest <- xgb.DMatrix(test$data, label = test$label, nthread = 2)
 watchlist <- list(eval = dtest, train = dtrain)
 param <- list(max_depth = 2, eta = 1, nthread = 2)
 
-bst <- xgb.train(param, dtrain, nrounds = 2, watchlist, logregobj, evalerror, maximize = FALSE)
+bst <- xgb.train(param, dtrain, nrounds = 2, watchlist, logregobj, 
+                 evalerror, maximize = FALSE)
 ```
 
 Les résultats obtenus ici ne sont pas bons, l'objectif de l'exemple est simplement de montrer la marche à suivre pour utiliser `xgb.train`. On voit aisément que la tâche est plus complexe puisqu'il faut sélectionner les paramètres optimaux - ici, ils sont posés au hasard. 
 
 
-# Illustration sur un cas réel
+## Illustration sur un cas réel
 
-## Provenance et préparation des données
+### Provenance et préparation des données
 
 Pour illustrer les performances de l'algorithme XGBoost, nous avons constitué un jeu de données hybride mêlant relevés météorologiques réels et données de flux de commandes.
 
@@ -295,7 +300,7 @@ Les données météorologiques ont été extraites via l'API **NASA POWER** (Pro
 
 Initialement récupérées au pas de temps journalier, les données ont été agrégées mensuellement (somme pour les précipitations, moyenne pour les températures) afin de correspondre au rythme de gestion des stocks d'une entreprise. À ces données exogènes, nous avons adjoint des variables internes de gestion : un quota de production et un prix de vente unitaire, ainsi qu'une variable cible simulée représentant les ventes de bouteilles (en cols), corrélée à la saisonnalité et aux variations thermiques.
 
-## Protocole de modélisation
+### Protocole de modélisation
 
 Conformément à l'approche à « deux niveaux » décrite précédemment, nous avons enrichi notre base par une étape d'ingénierie des caractéristiques (*feature engineering*) :
 
@@ -304,13 +309,15 @@ Conformément à l'approche à « deux niveaux » décrite précédemment, nous 
 
 Le modèle a été entraîné sur la période 2015-2023 et testé sur l'année 2024. Pour éviter les instabilités de certaines surcouches de packages, nous avons utilisé l'interface native de `xgboost` avec une structure de données `DMatrix`.
 
-## Analyse des résultats
+### Analyse des résultats
 
 Les performances obtenues lors de la phase de validation sont présentées à la Figure \@ref(fig:pres) et détaillées ci-après.
 
-```{r pres, echo=FALSE, fig.cap="Validation de la prédiction XGBoost sur le cas réel", out.width="100%", fig.align='center'}
-# Ce bloc permet d'insérer votre graphique situé dans le dossier figures
+```{r pres, echo=FALSE, fig.cap="Validation de la prédiction XGBoost sur le cas réel", out.width="75%", fig.align='center', fig.pos='H'}
 knitr::include_graphics(path = "../figures/pres.png")
+```
+__Cohorte :__ Jeu de données NASA POWER.  
+__Lecture :__ Le prédiction d'XGBoost est très fidèle aux données réelles.   
 
 # Conclusion
 
