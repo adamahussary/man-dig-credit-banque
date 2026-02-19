@@ -43,6 +43,7 @@ biblio-style: alphabetic
 link-citations: yes
 header-includes:
   - \usepackage{csquotes}
+  - \usepackage[bottom]{footmisc}
 ---
 
 # Introduction
@@ -72,7 +73,7 @@ knit_theme$set("moe")
 Dans cette partie, nous amenons les outils théoriques de compréhension de la méthode XGBoost. On commencera par comprendre ce qu'est un arbre de décision, comment ça fonctionne et quels sont ses limites, nous verrons ensuite comment l'algorithme du boosting est construit à partir de ces même arbres. Enfin, un paragraphe consacré aux séries temporelles viendra conclure cette partie. 
 
 ## Arbre de décision
-Dans ce premier paragraphe, nous expliquons les bases mathématiques des arbres de décision. Ce paragraphe se base sur les références @regnault_arbre_decision et @springer2017.
+Dans ce premier paragraphe, nous expliquons les bases mathématiques des arbres de décision. Ce paragraphe se base sur les références @regnault_arbre_decision et @springer2017. Un exemple d'arbre de décision est présenté à la Figure \@ref(fig:exemple) en fin de paragraphe. 
 Un arbre de décision est une classe de méthodes d'apprentissage supervisé applicable à des problèmes de régression ou de classification selon la nature, respectivement quantitative ou qualitative, de la variable à prédire. 
 Le processus consiste en la découpe de l'espace de prédiction en rectangles (c'est-à-dire, selon un axe à la fois), en sous-ensembles d'individus avec un comportement homogène de la variable cible. 
 Lorsque la variable cible est quantitative[^commentaire1], comme dans les séries temporelles, les découpes successives s'effectuent en fonction de l'erreur quadratique, que l'on cherche à réduire le plus possible et qui est définie comme suit :
@@ -83,15 +84,6 @@ Soit $X_n = (X_1^n, \dots, X_p^n,Y^n)$, une suite d'observation de $p+1$ variabl
 Une fois l'ensemble des découpes effectué, le modèle construit est appelé arbre de décision et permet de prédire la valeur de la variable cible. 
 
 Dans le cas d'une prévision quantitiative, le résultat obtenu correpsond à la moyenne de la variable exogène de la région déterminée. 
-
-Un exemple d'arbre de décision est présenté à la Figure \@ref(fig:exemple).
-
-```{r exemple, fig.cap = "Exemple d'arbre de prédiciton", out.width="100%", fig.align='center', fig.pos='H'}
-knitr::include_graphics(path = "../figures/exemple.png")
-```
-__Source :__ @springer2017 p304-305.  
-__Cohorte :__ Jeu de donnnées Hitters.  
-__Lecture :__ À droite un exemple de division, à gauche l'arbre correspondant.  
 
 [^commentaire1]: Lorsque la variable cible est qualitative, les découpes successives s'effectuent selon différents critères de découpage, comme l'indice de Gini ou encore l'entrope de Shannon, que nous n'exposerons pas ici. Le résultat obtenu correspond à l'occurrence la plus présente dans la région déterminée. 
 
@@ -111,6 +103,13 @@ Fin tant que
 __Algorithme 1:__ Définition d'un arbre de décision.  
 __Source :__ @regnault_arbre_decision.    
 __Lecture :__ Algorithme qui partitionne l'espace de départ selon l'erreur quadratique. 
+
+```{r exemple, fig.cap = "Exemple d'arbre de prédiciton", out.width="100%", fig.align='center', fig.pos='H'}
+knitr::include_graphics(path = "../figures/exemple.png")
+```
+__Source :__ @springer2017 p304-305.  
+__Cohorte :__ Jeu de donnnées Hitters.  
+__Lecture :__ À droite un exemple de division, à gauche l'arbre correspondant. 
 
 L'interprétation des arbres de décision est facile, ils permettent de gérer les valeurs manquantes, et prennent en charge les variables qualitatives aussi bien que quantitative de façon plutôt efficace (si tant est qu'on les élague[^commentaire2]), leur prédiction est rarement optimum et ils ont une trop grande variabilité (un petit changement dans la base d'apprentissage peut aboutir à un arbre totalement différent). 
 C'est pourquoi ils sont rarement utilisés en l'état. Le boosting est l'une des méthodes visant à palier ces inconvénients. 
@@ -252,7 +251,7 @@ Cette façon de faire simplifie grandement l'utilisation du package, les connais
 Pour optimiser la méthode, il est bon d'utiliser le format préférentiel de XGBoost, la `DMatrix`. Elle permet d'utiliser la fonction `xgb.train` et de sélectionner les paramètres.
 
 
-```{r matrix, echo = TRUE}
+```{r matrix, echo = TRUE, tidy=TRUE}
 #Création d'une DMatrix 
 dtrain <- xgb.DMatrix(train$data, label = train$label, nthread = 2)
 class(dtrain)
@@ -322,11 +321,11 @@ __Lecture :__ Le prédiction d'XGBoost est très fidèle aux données réelles.
 
 ## Comparaison avec d'autres algorithmes
 
-Pour évaluer la pertinence de l'utilisation de XGBoost, nous l'avons confronté à deux autres approches classiques : la **Forêt Aléatoire (Random Forest)**, une méthode de *bagging* également basée sur les arbres, et la **Régression Linéaire**, qui sert ici de modèle de référence (*baseline*). 
+Pour évaluer la pertinence de l'utilisation d'XGBoost, nous l'avons confronté à deux autres approches classiques : la **Forêt Aléatoire (Random Forest)**, une méthode de *bagging* également basée sur les arbres, et la **Régression Linéaire**, qui sert ici de modèle de référence (*baseline*). 
 
 L'évaluation est réalisée sur l'année 2024 (données de test) à l'aide de trois indicateurs de performance : la **RMSE** (pénalisation des fortes erreurs), la **MAE** (erreur moyenne absolue) et le **MAPE** (erreur en pourcentage).
 
-```{r comparatif-table, echo=FALSE}
+```{r comparatif-table, echo=FALSE, fig.pos = 'H'}
 library(knitr)
 library(kableExtra)
 
@@ -346,14 +345,17 @@ kable(
 ) %>%
   kable_styling(latex_options = c("hold_position"))
 ```
+__Lecture :__ Les modèles par arbre de décision donnent de meilleurs résultats.  
 
 L'analyse du Tableau \@ref(tab:comparatif-table) révèle que les méthodes basées sur les arbres (XGBoost et Random Forest) surpassent nettement la régression linéaire. Cette dernière affiche une erreur (MAPE) de 2.5%, contre environ 1.6% pour les approches non linéaires. Cela confirme que la relation entre les variables météorologiques et les ventes comporte des interactions complexes que seul un modèle de *machine learning* peut capturer efficacement.
 
 Le graphique de la Figure \@ref(fig:comp) illustre visuellement cette proximité entre les modèles de forêts et la réalité, tandis que la régression linéaire tend à lisser davantage les pics de saisonnalité.
 
-```{r comp, echo=FALSE, fig.cap="Comparaison des prédictions des modèles sur l'année 2024"}
+```{r comp, echo=FALSE, fig.cap="Comparaison des prédictions des modèles sur l'année 2024", fig.pos = 'H',  out.width="80%"}
 knitr::include_graphics(path = "../figures/comp.png")
 ```
+__Cohorte :__ Jeu de données NASA POWER.  
+__Lecture :__ Tous les modèles sont performants mais XGBoost reste le plus fidèle.  
 
 Bien que la Forêt Aléatoire présente une RMSE légèrement inférieure (46.26 contre 46.97), XGBoost reste extrêmement compétitif avec un MAPE plus faible (1.61%). Ces résultats démontrent la robustesse du boosting pour la prévision à court terme.
 
@@ -375,4 +377,258 @@ En conclusion, si les modèles ARIMA restent des références pour les séries s
 # (APPENDIX) Annexes {-}
 
 # Annexes
-<!-- Mettre le code ici -->
+
+## Récupération et création des données
+```{r data.R, echo = TRUE, tidy = TRUE, eval = FALSE}
+# 1. Chargement des packages
+library(nasapower)
+library(dplyr)
+library(lubridate)
+
+# 2. Paramètres de récupération (Exemple : Reims)
+lat_lon <- c(49.25, 4.03) 
+date_debut <- "2015-01-01"
+date_fin   <- as.character(Sys.Date()) # Jusqu'à aujourd'hui en 2026
+
+# 3. Récupération des données (Correction : community = "ag")
+print("Récupération des données journalières sur la NASA POWER...")
+raw_data <- get_power(
+  community = "ag",
+  lonlat = lat_lon,
+  pars = c("T2M_MAX", "T2M_MIN", "T2M", "PRECTOTCORR"),
+  dates = c(date_debut, date_fin),
+  temporal_api = "daily"
+)
+
+# 4. Agrégation mensuelle
+# On utilise YYYYMMDD qui est déjà une colonne Date générée par le package
+meteo_mensuelle <- raw_data %>%
+  mutate(annee_mois = floor_date(YYYYMMDD, "month")) %>%
+  group_by(annee_mois) %>%
+  summarise(
+    precipitation_cum   = sum(PRECTOTCORR, na.rm = TRUE),
+    temperature_max_cum = max(T2M_MAX, na.rm = TRUE),
+    temperature_min_cum = min(T2M_MIN, na.rm = TRUE),
+    temperature_moy_cum = mean(T2M, na.rm = TRUE)
+  ) %>%
+  ungroup()
+
+# 5. Exportation en CSV
+# Ce fichier possède désormais les noms exacts attendus par ta fonction
+write.csv(meteo_mensuelle, "meteo_commande.csv", row.names = FALSE)
+
+print(paste("Succès ! Le fichier 'meteo_commande.csv' a été créé avec", nrow(meteo_mensuelle), "mois."))
+
+```
+
+## Fonction de code XGBoost et affichage
+```{r fonction.R, eval = FALSE, tidy =TRUE, echo = TRUE}
+# --- 1. Bibliothèques ---
+library(tidyverse)
+library(xgboost)
+library(lubridate)
+
+# --- 2. Chargement et Simulation des données ---
+df_meteo <- read.csv("meteo_commande.csv") %>%
+  mutate(date_commande = as.Date(annee_mois)) %>%
+  select(-annee_mois)
+
+# Simulation des ventes (Cible)
+set.seed(123)
+df_meteo <- df_meteo %>%
+  mutate(
+    mois_num = as.numeric(format(date_commande, "%m")),
+    cols_eqb = 1000 + (temperature_moy_cum * 45) + (sin(2*pi*mois_num/12) * 550) + rnorm(n(), 0, 50)
+  )
+
+# Données exogènes (Quota et Prix)
+quota <- data.frame(annee = 2014:2026, quota = runif(13, 10000, 15000))
+prix <- data.frame(annee = 2014:2026, prix = runif(13, 15, 25))
+
+# --- 3. Fonction de Prédiction Native ---
+ma_fonction_xgboost_native <- function(df) {
+  
+  # A. Préparation et Lags
+  df_prep <- df %>%
+    mutate(annee = as.numeric(format(date_commande, "%Y")),
+           mois_num = as.numeric(format(date_commande, "%m")),
+           annee_quota = ifelse(mois_num > 7, annee, annee - 1)) %>%
+    left_join(quota, by = c("annee_quota" = "annee")) %>%
+    left_join(prix, by = "annee") %>%
+    mutate(lag_1 = lag(cols_eqb, 1),
+           lag_12 = lag(cols_eqb, 12)) %>%
+    na.omit()
+  
+  # B. Définition des features (uniquement numériques)
+  features <- c("precipitation_cum", "temperature_max_cum", "temperature_min_cum", 
+                "temperature_moy_cum", "quota", "prix", "mois_num", "lag_1", "lag_12")
+  
+  # C. Séparation Train / Test
+  train_df <- df_prep %>% filter(date_commande <= as.Date("2023-12-01"))
+  test_df  <- df_prep %>% filter(date_commande > as.Date("2023-12-01"))
+  
+  # D. Création des matrices XGBoost (Format DMatrix - Évite le bug caret)
+  dtrain <- xgb.DMatrix(data = as.matrix(train_df[, features]), label = train_df$cols_eqb)
+  dtest  <- xgb.DMatrix(data = as.matrix(test_df[, features]), label = test_df$cols_eqb)
+  
+  # E. Entraînement avec les paramètres optimaux
+  params <- list(
+    objective = "reg:squarederror",
+    eta = 0.1,
+    max_depth = 4,
+    subsample = 0.8,
+    colsample_bytree = 0.8
+  )
+  
+  # Entraînement (nrounds déterminé par l'expérience ou xgb.cv)
+  cat("Entraînement du modèle XGBoost natif...\n")
+  final_model <- xgb.train(
+    params = params,
+    data = dtrain,
+    nrounds = 150,
+    watchlist = list(val = dtest, train = dtrain),
+    print_every_n = 50,
+    early_stopping_rounds = 20,
+    verbose = 1
+  )
+  
+  # F. Prédictions
+  preds <- predict(final_model, dtest)
+  
+  results <- test_df %>%
+    mutate(Pred = pmax(0, preds)) %>%
+    select(date_commande, cols_eqb, Pred)
+  
+  # G. Résultats et Statistiques
+  mape <- mean(abs(results$cols_eqb - results$Pred) / results$cols_eqb) * 100
+  cat(paste0("\nErreur moyenne (MAPE) : ", round(mape, 2), "%\n"))
+  
+  # H. Graphique
+  plot(results$date_commande, results$cols_eqb, type = "l", lwd = 2, col = "black",
+       main = "Prédiction Native XGBoost (Sans Caret)", xlab = "Date", ylab = "Ventes")
+  lines(results$date_commande, results$Pred, col = "red", lwd = 2, lty = 2)
+  legend("topright", legend = c("Réel", "XGBoost"), col = c("black", "red"), lty = c(1,2))
+  
+  return(final_model)
+}
+
+# --- 4. Exécution ---
+model_final <- ma_fonction_xgboost_native(df_meteo)
+
+```
+
+## Comparaison avec d'autres modèles
+```{r comparer.R, eval = FALSE, tidy =TRUE, echo = TRUE}
+# ==============================================================================
+# FICHIER : comparaison_modeles.R
+# DESCRIPTION : Comparaison de XGBoost avec Random Forest et Régression Linéaire
+# ==============================================================================
+
+library("pacman")
+
+# --- 1. Installation/Chargement des bibliothèques ---
+if (!require("pacman")) install.packages("pacman")
+pacman::p_load(tidyverse, xgboost, randomForest, lubridate, Metrics)
+
+# --- 2. Chargement et Préparation des données ---
+# On reproduit la structure de votre fichier initial pour qu'il soit autonome
+df_meteo <- read.csv("meteo_commande.csv") %>%
+  mutate(date_commande = as.Date(annee_mois)) %>%
+  select(-annee_mois)
+
+# Simulation de la cible (identique à votre code pour cohérence)
+set.seed(123)
+df_meteo <- df_meteo %>%
+  mutate(
+    mois_num = as.numeric(format(date_commande, "%m")),
+    cols_eqb = 1000 + (temperature_moy_cum * 45) + (sin(2*pi*mois_num/12) * 550) + rnorm(n(), 0, 50)
+  )
+
+# Données exogènes
+quota <- data.frame(annee = 2014:2026, quota = runif(13, 10000, 15000))
+prix <- data.frame(annee = 2014:2026, prix = runif(13, 15, 25))
+
+# --- 3. Feature Engineering ---
+df_prep <- df_meteo %>%
+  mutate(annee = as.numeric(format(date_commande, "%Y")),
+         mois_num = as.numeric(format(date_commande, "%m")),
+         annee_quota = ifelse(mois_num > 7, annee, annee - 1)) %>%
+  left_join(quota, by = c("annee_quota" = "annee")) %>%
+  left_join(prix, by = "annee") %>%
+  mutate(lag_1 = lag(cols_eqb, 1),
+         lag_12 = lag(cols_eqb, 12)) %>%
+  na.omit()
+
+features <- c("precipitation_cum", "temperature_max_cum", "temperature_min_cum", 
+              "temperature_moy_cum", "quota", "prix", "mois_num", "lag_1", "lag_12")
+
+# Séparation Train (historique) / Test (année 2024 pour évaluation)
+train_df <- df_prep %>% filter(date_commande <= as.Date("2023-12-01"))
+test_df  <- df_prep %>% filter(date_commande > as.Date("2023-12-01"))
+
+# --- 4. Entraînement des Modèles ---
+
+# A. XGBoost
+dtrain <- xgb.DMatrix(data = as.matrix(train_df[, features]), label = train_df$cols_eqb)
+dtest  <- xgb.DMatrix(data = as.matrix(test_df[, features]), label = test_df$cols_eqb)
+xgb_model <- xgb.train(params = list(objective = "reg:squarederror", eta = 0.1), 
+                       data = dtrain, nrounds = 150, verbose = 0)
+
+# B. Random Forest
+rf_model <- randomForest(as.formula(paste("cols_eqb ~", paste(features, collapse="+"))), 
+                         data = train_df, ntree = 500)
+
+# C. Régression Linéaire (Modèle de référence/Baseline)
+lm_model <- lm(as.formula(paste("cols_eqb ~", paste(features, collapse="+"))), 
+               data = train_df)
+
+# --- 5. Prédictions et Comparaison ---
+
+results <- test_df %>%
+  select(date_commande, Reallite = cols_eqb) %>%
+  mutate(
+    Pred_XGBoost = pmax(0, predict(xgb_model, dtest)),
+    Pred_RandomForest = pmax(0, predict(rf_model, test_df)),
+    Pred_LinearReg = pmax(0, predict(lm_model, test_df))
+  )
+
+# --- 6. Calcul des Métriques de Performance ---
+
+calculer_perf <- function(actual, predicted, model_name) {
+  data.frame(
+    Algorithme = model_name,
+    RMSE = round(rmse(actual, predicted), 2),
+    MAE  = round(mae(actual, predicted), 2),
+    MAPE = paste0(round(mean(abs(actual - predicted) / actual) * 100, 2), "%")
+  )
+}
+
+tableau_comparatif <- rbind(
+  calculer_perf(results$Reallite, results$Pred_XGBoost, "XGBoost"),
+  calculer_perf(results$Reallite, results$Pred_RandomForest, "Random Forest"),
+  calculer_perf(results$Reallite, results$Pred_LinearReg, "Régression Linéaire")
+)
+
+# --- 7. Visualisation Graphique ---
+
+results_long <- results %>%
+  pivot_longer(cols = starts_with("Pred"), names_to = "Modele", values_to = "Prediction")
+
+ggplot(results, aes(x = date_commande)) +
+  geom_line(aes(y = Reallite, color = "Réalité"), size = 1.2) +
+  geom_line(aes(y = Pred_XGBoost, color = "XGBoost"), linetype = "dashed") +
+  geom_line(aes(y = Pred_RandomForest, color = "Random Forest"), linetype = "dotted") +
+  geom_line(aes(y = Pred_LinearReg, color = "Régression Linéaire"), linetype = "dotdash") +
+  scale_color_manual(values = c("Réalité" = "black", "XGBoost" = "red", 
+                                "Random Forest" = "blue", "Régression Linéaire" = "darkgreen")) +
+  labs(title = "Comparaison des Algorithmes de Prédiction",
+       subtitle = "Évaluation sur les données de test (2024)",
+       x = "Date", y = "Ventes", color = "Modèles") +
+  theme_minimal()
+
+# --- 8. Affichage du tableau final ---
+print("--- TABLEAU COMPARATIF DES PERFORMANCES ---")
+print(tableau_comparatif)
+
+```
+
