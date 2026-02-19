@@ -317,10 +317,59 @@ Les performances obtenues lors de la phase de validation sont présentées à la
 knitr::include_graphics(path = "../figures/pres.png")
 ```
 __Cohorte :__ Jeu de données NASA POWER.  
-__Lecture :__ Le prédiction d'XGBoost est très fidèle aux données réelles.   
+__Lecture :__ Le prédiction d'XGBoost est très fidèle aux données réelles.  
+
+
+## Comparaison avec d'autres algorithmes
+
+Pour évaluer la pertinence de l'utilisation de XGBoost, nous l'avons confronté à deux autres approches classiques : la **Forêt Aléatoire (Random Forest)**, une méthode de *bagging* également basée sur les arbres, et la **Régression Linéaire**, qui sert ici de modèle de référence (*baseline*). 
+
+L'évaluation est réalisée sur l'année 2024 (données de test) à l'aide de trois indicateurs de performance : la **RMSE** (pénalisation des fortes erreurs), la **MAE** (erreur moyenne absolue) et le **MAPE** (erreur en pourcentage).
+
+```{r comparatif-table, echo=FALSE}
+library(knitr)
+library(kableExtra)
+
+tableau_comparatif <- data.frame(
+  Algorithme = c("XGBoost", "Random Forest", "Régression Linéaire"),
+  RMSE = c(46.97, 46.26, 67.71),
+  MAE = c(36.02, 35.85, 55.47),
+  MAPE = c("1.61%", "1.65%", "2.5%")
+)
+
+kable(
+  tableau_comparatif,
+  format = "latex",
+  booktabs = TRUE,
+  caption = "Comparaison des performances sur les données de test (2024)",
+  align = c("l", "c", "c", "c")
+) %>%
+  kable_styling(latex_options = c("hold_position"))
+```
+
+L'analyse du Tableau \@ref(tab:comparatif-table) révèle que les méthodes basées sur les arbres (XGBoost et Random Forest) surpassent nettement la régression linéaire. Cette dernière affiche une erreur (MAPE) de 2.5%, contre environ 1.6% pour les approches non linéaires. Cela confirme que la relation entre les variables météorologiques et les ventes comporte des interactions complexes que seul un modèle de *machine learning* peut capturer efficacement.
+
+Le graphique de la Figure \@ref(fig:comp) illustre visuellement cette proximité entre les modèles de forêts et la réalité, tandis que la régression linéaire tend à lisser davantage les pics de saisonnalité.
+
+```{r comp, echo=FALSE, fig.cap="Comparaison des prédictions des modèles sur l'année 2024"}
+knitr::include_graphics(path = "../figures/comp.png")
+```
+
+Bien que la Forêt Aléatoire présente une RMSE légèrement inférieure (46.26 contre 46.97), XGBoost reste extrêmement compétitif avec un MAPE plus faible (1.61%). Ces résultats démontrent la robustesse du boosting pour la prévision à court terme.
 
 # Conclusion
 
+Ce projet nous a permis d'explorer la puissance des suites d'arbres de décision, et plus particulièrement de l'algorithme XGBoost, appliqué à la problématique complexe des séries temporelles. À travers l'étude de l'historique du boosting et de son cadre théorique, nous avons compris comment la correction itérative des erreurs (*gradient boosting*) transforme des modèles simples en prédicteurs de haute précision.
+
+L'implémentation pratique sur des données météorologiques et de gestion de stocks a mis en évidence plusieurs points clés :
+
+- **Importance du Feature Engineering** : Le boosting ne traite pas nativement la temporalité ; c'est la création de variables de retards (*lags*) et l'intégration de variables exogènes qui lui permettent de surpasser les modèles classiques.
+
+- **Performance et flexibilité** : XGBoost s'est révélé être un outil extrêmement performant, capable de capturer la saisonnalité avec une erreur de prédiction très faible (environ 1.6%), justifiant sa popularité actuelle.
+
+- **Optimisation** : Bien que complexe dans ses paramètres, l'utilisation de structures comme la `DMatrix` offre une rapidité d'exécution indispensable pour le traitement de volumes de données importants.
+
+En conclusion, si les modèles ARIMA restent des références pour les séries stationnaires simples, XGBoost s'impose comme une alternative de choix dès lors que des variables externes (météo, prix, économie) entrent en jeu. Pour la suite, une optimisation fine des hyper-paramètres par *Grid Search* permettrait sans doute de creuser davantage l'écart avec les modèles concurrents.
 
 
 # (APPENDIX) Annexes {-}
