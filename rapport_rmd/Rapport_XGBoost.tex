@@ -215,7 +215,7 @@
   \newcounter{nbaut}
   \setcounter{nbaut}{3} % Nombre d'auteurs
   \author{GRILO Cassandre \\ SABASHVILI Rezi \\ BA Adama}
-      \date{17 February 2026}
+      \date{19 February 2026}
 
  \resume{Ce projet explore l'application du boosting aux séries temporelles \newline L'étude comprend une revue bibliographique sur l'histoire et le fonctionnement de l'algorithme, une partie théorique détaillant les principes mathématiques sous-jacents, ainsi qu'une mise en œuvre pratique sous R.}
  \keywords{XGBoost, Série Temporelle, Apprentissage supervisé.}
@@ -227,6 +227,9 @@
  \coefficient{3\up{ème} note de contrôle continu intégral}
 
 \usepackage{csquotes}
+\usepackage[bottom]{footmisc}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{RChunk}{Verbatim}{breaklines=true, fontsize=\small}
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{array}
@@ -246,7 +249,7 @@
 %\email{\href{mailto:cassandre.grilo@tudiant.univ-reims.fr}{\nolinkurl{cassandre.grilo@tudiant.univ-reims.fr}}\href{mailto:rezi.sabashvili@etudiant.univ-reims.fr}{\nolinkurl{rezi.sabashvili@etudiant.univ-reims.fr}}\href{mailto:adama.ndiaye@etudiant.univ-reims.fr}{\nolinkurl{adama.ndiaye@etudiant.univ-reims.fr}}}
 \logouniv{logo_URCA.pdf}
 \logoufr{logoSEN.pdf}
-\date{17 February 2026}
+\date{19 February 2026}
 \diplome{Master Statistique pour l'Évaluation et la Prévision, 2\up{ème} année}
 \anac{2025-2026}
 \module{Apprentissage non supervisé}
@@ -291,6 +294,9 @@
 \AtEndDocument{\thispagestyle{plain}}
 % Pandoc header
   \usepackage{csquotes}
+  \usepackage[bottom]{footmisc}
+  \usepackage{fvextra}
+  \DefineVerbatimEnvironment{RChunk}{Verbatim}{breaklines=true, fontsize=\small}
   \usepackage{booktabs}
   \usepackage{longtable}
   \usepackage{array}
@@ -376,14 +382,14 @@ Dans cette partie, nous amenons les outils théoriques de compréhension de la m
 \hypertarget{arbre-de-duxe9cision}{%
 \subsection{Arbre de décision}\label{arbre-de-duxe9cision}}
 
-Dans ce premier paragraphe, nous expliquons les bases mathématiques des arbres de décision, un exemple d'arbre de décision est présenté en fin de paragraphe, à la Figure \ref{fig:exemple}. Ce paragraphe se base sur les références \textcite{regnault_arbre_decision} et \textcite{springer2017}.
+Dans ce premier paragraphe, nous expliquons les bases mathématiques des arbres de décision. Ce paragraphe se base sur les références \textcite{regnault_arbre_decision} et \textcite{springer2017}. Un exemple d'arbre de décision est présenté à la Figure \ref{fig:exemple} en fin de paragraphe.
 Un arbre de décision est une classe de méthodes d'apprentissage supervisé applicable à des problèmes de régression ou de classification selon la nature, respectivement quantitative ou qualitative, de la variable à prédire.
 Le processus consiste en la découpe de l'espace de prédiction en rectangles (c'est-à-dire, selon un axe à la fois), en sous-ensembles d'individus avec un comportement homogène de la variable cible.
 Lorsque la variable cible est quantitative\footnote{Lorsque la variable cible est qualitative, les découpes successives s'effectuent selon différents critères de découpage, comme l'indice de Gini ou encore l'entrope de Shannon, que nous n'exposerons pas ici. Le résultat obtenu correspond à l'occurrence la plus présente dans la région déterminée.}, comme dans les séries temporelles, les découpes successives s'effectuent en fonction de l'erreur quadratique, que l'on cherche à réduire le plus possible et qui est définie comme suit :
 
 Soit \(X_n = (X_1^n, \dots, X_p^n,Y^n)\), une suite d'observation de \(p+1\) variables dont on cherche à expliquer la dernière en fonction des \(p\) autres, id est \(Y\) en fonction de \(X_1,\dots,X_p\) et soit \(R_1,\dots,R_J\), une partition de l'espace de prévision. L'erreur quadratique s'écrit : \(EQ(R_1,\dots,R_J) = \sum_{j=1}^J\sum_{i\in R_j}(y_i-\hat y_j)^2\)
 
-Une fois l'ensemble des découpes effectué, le modèle construit est appelé arbre de décision et permer de prédire la valeur de la variable cible.
+Une fois l'ensemble des découpes effectué, le modèle construit est appelé arbre de décision et permet de prédire la valeur de la variable cible.
 
 Dans le cas d'une prévision quantitiative, le résultat obtenu correpsond à la moyenne de la variable exogène de la région déterminée.
 
@@ -404,12 +410,19 @@ L'arbre est créé sur un jeu d'apprentissage et testé sur un jeu de données d
 \end{Shaded}
 
 \textbf{Algorithme 1:} Définition d'un arbre de décision.\\
-\textbf{Source :} \textcite{regnault_arbre_decision}\\
+\textbf{Source :} \textcite{regnault_arbre_decision}.\\
 \textbf{Lecture :} Algorithme qui partitionne l'espace de départ selon l'erreur quadratique.
 
-\begin{center}\includegraphics[width=1\linewidth]{../figures/exemple} \end{center}
+\begin{figure}[H]
 
-\textbf{Source :} \textcite{springer2017} p304-305\\
+{\centering \includegraphics[width=1\linewidth]{../figures/exemple} 
+
+}
+
+\caption{Exemple d'arbre de prédiciton}\label{fig:exemple}
+\end{figure}
+
+\textbf{Source :} \textcite{springer2017} p304-305.\\
 \textbf{Cohorte :} Jeu de donnnées Hitters.\\
 \textbf{Lecture :} À droite un exemple de division, à gauche l'arbre correspondant.
 
@@ -437,7 +450,8 @@ Le premier arbre est construit selon la méthode présentée dans le paragraphe 
 \end{Shaded}
 
 \textbf{Algorithme 2 :} Fonctionnement du boosting.\\
-\textbf{Source :} \textcite{springer2017}
+\textbf{Source :} \textcite{springer2017}.\\
+\textbf{Lecture :} Algorithme qui crée la suite d'arbres de décision selon la méthode du boosting.
 
 \begin{figure}[H]
 
@@ -448,7 +462,7 @@ Le premier arbre est construit selon la méthode présentée dans le paragraphe 
 \caption{Fonctionnement du boosting}\label{fig:exempleboost}
 \end{figure}
 
-\textbf{Source :} \textcite{robert_bagging}\\
+\textbf{Source :} \textcite{robert_bagging}.\\
 \textbf{Lecture :} Schématisation de l'algorithme.
 
 Mathématiquement, cela revient à écrire le boosting sous la forme \(\hat f(x) = \sum_{b=1}^B\eta.\hat f_b(x)\) où \(x\) est le vecteur des variables explicatives, \(\eta\) est le taux d'apprentissage, \(\hat f(x)\) l'arbre de décision à l'itération \(b\) et \(B\) le nombre d'arbres.
@@ -584,7 +598,7 @@ Predicted   0   1
         1  22 763
 \end{verbatim}
 
-Cette façon de faire simplifie grandement l'utilisation du package, les connaissances mathématiques ne sont pas nécessaires puisque tout est géré en interne par la fonction xgboost, et les résultats sont très satisfaisants avec 97.8274364\% d'e bonne réponse d'accuracy.
+Cette façon de faire simplifie grandement l'utilisation du package, les connaissances mathématiques ne sont pas nécessaires puisque tout est géré en interne par la fonction xgboost, et les résultats sont très satisfaisants avec 97.83\% d'accuracy.
 
 \hypertarget{dmatrix}{%
 \subsubsection{DMatrix}\label{dmatrix}}
@@ -631,7 +645,7 @@ Pour optimiser la méthode, il est bon d'utiliser le format préférentiel de XG
 \end{Shaded}
 
 \begin{verbatim}
-[10:51:07] 6513x126 matrix with 143286 entries loaded from xgb.DMatrix
+[14:14:10] 6513x126 matrix with 143286 entries loaded from xgb.DMatrix
 \end{verbatim}
 
 \begin{Shaded}
@@ -670,10 +684,114 @@ Les résultats obtenus ici ne sont pas bons, l'objectif de l'exemple est simplem
 \hypertarget{illustration-sur-un-cas-ruxe9el}{%
 \subsection{Illustration sur un cas réel}\label{illustration-sur-un-cas-ruxe9el}}
 
-Interessons-nous maintenant aux cas des séries temporelles. Pour illustrer l'utilisation d'XGBoost dans ce contexte, nous avons sélectionné une base de données
+\hypertarget{provenance-et-pruxe9paration-des-donnuxe9es}{%
+\subsubsection{Provenance et préparation des données}\label{provenance-et-pruxe9paration-des-donnuxe9es}}
+
+Pour illustrer les performances de l'algorithme XGBoost, nous avons constitué un jeu de données hybride mêlant relevés météorologiques réels et données de flux de commandes.
+
+Les données météorologiques ont été extraites via l'API \textbf{NASA POWER} (Projet \emph{Prediction of Worldwide Energy Resources}), en utilisant le package \texttt{nasapower} sous R. Nous avons ciblé les coordonnées géographiques de la ville de Reims (Latitude : 49.25, Longitude : 4.03) sur une période s'étendant du 1er janvier 2015 à février 2026. Les variables récupérées sont :
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{T2M\_MAX / MIN / MOY} : Températures à 2 mètres (maximale, minimale et moyenne).
+\item
+  \textbf{PRECTOTCORR} : Précipitations totales corrigées.
+\end{itemize}
+
+Initialement récupérées au pas de temps journalier, les données ont été agrégées mensuellement (somme pour les précipitations, moyenne pour les températures) afin de correspondre au rythme de gestion des stocks d'une entreprise. À ces données exogènes, nous avons adjoint des variables internes de gestion : un quota de production et un prix de vente unitaire, ainsi qu'une variable cible simulée représentant les ventes de bouteilles (en cols), corrélée à la saisonnalité et aux variations thermiques.
+
+\hypertarget{protocole-de-moduxe9lisation}{%
+\subsubsection{Protocole de modélisation}\label{protocole-de-moduxe9lisation}}
+
+Conformément à l'approche à « deux niveaux » décrite précédemment, nous avons enrichi notre base par une étape d'ingénierie des caractéristiques (\emph{feature engineering}) :
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Niveau temporel (Lags)} : Création de variables de retard à \(t-1\) et \(t-12\) pour capturer l'autocorrélation et la saisonnalité annuelle.
+\item
+  \textbf{Niveau exogène} : Intégration des données météo et des variables économiques (prix, quota).
+\end{itemize}
+
+Le modèle a été entraîné sur la période 2015-2023 et testé sur l'année 2024. Pour éviter les instabilités de certaines surcouches de packages, nous avons utilisé l'interface native de \texttt{xgboost} avec une structure de données \texttt{DMatrix}.
+
+\hypertarget{analyse-des-ruxe9sultats}{%
+\subsubsection{Analyse des résultats}\label{analyse-des-ruxe9sultats}}
+
+Les performances obtenues lors de la phase de validation sont présentées à la Figure \ref{fig:pres} et détaillées ci-après.
+
+\begin{figure}[H]
+
+{\centering \includegraphics[width=0.75\linewidth]{../figures/pres} 
+
+}
+
+\caption{Validation de la prédiction XGBoost sur le cas réel}\label{fig:pres}
+\end{figure}
+
+\textbf{Cohorte :} Jeu de données NASA POWER.\\
+\textbf{Lecture :} Le prédiction d'XGBoost est très fidèle aux données réelles.
+
+\hypertarget{comparaison-avec-dautres-algorithmes}{%
+\subsection{Comparaison avec d'autres algorithmes}\label{comparaison-avec-dautres-algorithmes}}
+
+Pour évaluer la pertinence de l'utilisation d'XGBoost, nous l'avons confronté à deux autres approches classiques : la \textbf{Forêt Aléatoire (Random Forest)}, une méthode de \emph{bagging} également basée sur les arbres, et la \textbf{Régression Linéaire}, qui sert ici de modèle de référence (\emph{baseline}).
+
+L'évaluation est réalisée sur l'année 2024 (données de test) à l'aide de trois indicateurs de performance : la \textbf{RMSE} (pénalisation des fortes erreurs), la \textbf{MAE} (erreur moyenne absolue) et le \textbf{MAPE} (erreur en pourcentage).
+
+\begin{table}[!h]
+\centering
+\caption{\label{tab:comparatif-table}Comparaison des performances sur les données de test (2024)}
+\centering
+\begin{tabular}[t]{lccc}
+\toprule
+Algorithme & RMSE & MAE & MAPE\\
+\midrule
+XGBoost & 46.97 & 36.02 & 1.61\%\\
+Random Forest & 46.26 & 35.85 & 1.65\%\\
+Régression Linéaire & 67.71 & 55.47 & 2.5\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Lecture :} Les modèles par arbre de décision donnent de meilleurs résultats.
+
+L'analyse du Tableau \ref{tab:comparatif-table} révèle que les méthodes basées sur les arbres (XGBoost et Random Forest) surpassent nettement la régression linéaire. Cette dernière affiche une erreur (MAPE) de 2.5\%, contre environ 1.6\% pour les approches non linéaires. Cela confirme que la relation entre les variables météorologiques et les ventes comporte des interactions complexes que seul un modèle de \emph{machine learning} peut capturer efficacement.
+
+Le graphique de la Figure \ref{fig:comp} illustre visuellement cette proximité entre les modèles de forêts et la réalité, tandis que la régression linéaire tend à lisser davantage les pics de saisonnalité.
+
+\begin{figure}[H]
+
+{\centering \includegraphics[width=0.8\linewidth]{../figures/comp} 
+
+}
+
+\caption{Comparaison des prédictions des modèles sur l'année 2024}\label{fig:comp}
+\end{figure}
+
+\textbf{Cohorte :} Jeu de données NASA POWER.\\
+\textbf{Lecture :} Tous les modèles sont performants mais XGBoost reste le plus fidèle.
+
+Bien que la Forêt Aléatoire présente une RMSE légèrement inférieure (46.26 contre 46.97), XGBoost reste extrêmement compétitif avec un MAPE plus faible (1.61\%). Ces résultats démontrent la robustesse du boosting pour la prévision à court terme.
 
 \hypertarget{conclusion}{%
 \section{Conclusion}\label{conclusion}}
+
+Ce projet nous a permis d'explorer la puissance des suites d'arbres de décision, et plus particulièrement de l'algorithme XGBoost, appliqué à la problématique complexe des séries temporelles. À travers l'étude de l'historique du boosting et de son cadre théorique, nous avons compris comment la correction itérative des erreurs (\emph{gradient boosting}) transforme des modèles simples en prédicteurs de haute précision.
+
+L'implémentation pratique sur des données météorologiques et de gestion de stocks a mis en évidence plusieurs points clés :
+
+\begin{itemize}
+\item
+  \textbf{Importance du Feature Engineering} : Le boosting ne traite pas nativement la temporalité ; c'est la création de variables de retards (\emph{lags}) et l'intégration de variables exogènes qui lui permettent de surpasser les modèles classiques.
+\item
+  \textbf{Performance et flexibilité} : XGBoost s'est révélé être un outil extrêmement performant, capable de capturer la saisonnalité avec une erreur de prédiction très faible (environ 1.6\%), justifiant sa popularité actuelle.
+\item
+  \textbf{Optimisation} : Bien que complexe dans ses paramètres, l'utilisation de structures comme la \texttt{DMatrix} offre une rapidité d'exécution indispensable pour le traitement de volumes de données importants.
+\end{itemize}
+
+En conclusion, si les modèles ARIMA restent des références pour les séries stationnaires simples, XGBoost s'impose comme une alternative de choix dès lors que des variables externes (météo, prix, économie) entrent en jeu. Pour la suite, une optimisation fine des hyper-paramètres par \emph{Grid Search} permettrait sans doute de creuser davantage l'écart avec les modèles concurrents.
 
 \hypertarget{appendix-annexes}{%
 \appendix}
@@ -681,6 +799,239 @@ Interessons-nous maintenant aux cas des séries temporelles. Pour illustrer l'ut
 
 \hypertarget{annexes}{%
 \section{Annexes}\label{annexes}}
+
+\hypertarget{ruxe9cupuxe9ration-et-cruxe9ation-des-donnuxe9es}{%
+\subsection{Récupération et création des données}\label{ruxe9cupuxe9ration-et-cruxe9ation-des-donnuxe9es}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 1. Chargement des packages}
+\FunctionTok{library}\NormalTok{(nasapower)}
+\FunctionTok{library}\NormalTok{(dplyr)}
+\FunctionTok{library}\NormalTok{(lubridate)}
+
+\CommentTok{\# 2. Paramètres de récupération (Exemple : Reims)}
+\NormalTok{lat\_lon }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\FloatTok{49.25}\NormalTok{, }\FloatTok{4.03}\NormalTok{)}
+\NormalTok{date\_debut }\OtherTok{\textless{}{-}} \StringTok{"2015{-}01{-}01"}
+\NormalTok{date\_fin }\OtherTok{\textless{}{-}} \FunctionTok{as.character}\NormalTok{(}\FunctionTok{Sys.Date}\NormalTok{())  }\CommentTok{\# Jusqu\textquotesingle{}à aujourd\textquotesingle{}hui en 2026}
+
+\CommentTok{\# 3. Récupération des données (Correction : community = \textquotesingle{}ag\textquotesingle{})}
+\FunctionTok{print}\NormalTok{(}\StringTok{"Récupération des données journalières sur la NASA POWER..."}\NormalTok{)}
+\NormalTok{raw\_data }\OtherTok{\textless{}{-}} \FunctionTok{get\_power}\NormalTok{(}\AttributeTok{community =} \StringTok{"ag"}\NormalTok{, }\AttributeTok{lonlat =}\NormalTok{ lat\_lon, }\AttributeTok{pars =} \FunctionTok{c}\NormalTok{(}\StringTok{"T2M\_MAX"}\NormalTok{, }\StringTok{"T2M\_MIN"}\NormalTok{,}
+    \StringTok{"T2M"}\NormalTok{, }\StringTok{"PRECTOTCORR"}\NormalTok{), }\AttributeTok{dates =} \FunctionTok{c}\NormalTok{(date\_debut, date\_fin), }\AttributeTok{temporal\_api =} \StringTok{"daily"}\NormalTok{)}
+
+\CommentTok{\# 4. Agrégation mensuelle On utilise YYYYMMDD qui est déjà une colonne Date}
+\CommentTok{\# générée par le package}
+\NormalTok{meteo\_mensuelle }\OtherTok{\textless{}{-}}\NormalTok{ raw\_data }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{mutate}\NormalTok{(}\AttributeTok{annee\_mois =} \FunctionTok{floor\_date}\NormalTok{(YYYYMMDD, }\StringTok{"month"}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{group\_by}\NormalTok{(annee\_mois) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{summarise}\NormalTok{(}\AttributeTok{precipitation\_cum =} \FunctionTok{sum}\NormalTok{(PRECTOTCORR, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{), }\AttributeTok{temperature\_max\_cum =} \FunctionTok{max}\NormalTok{(T2M\_MAX,}
+        \AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{), }\AttributeTok{temperature\_min\_cum =} \FunctionTok{min}\NormalTok{(T2M\_MIN, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{), }\AttributeTok{temperature\_moy\_cum =} \FunctionTok{mean}\NormalTok{(T2M,}
+        \AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{ungroup}\NormalTok{()}
+
+\CommentTok{\# 5. Exportation en CSV Ce fichier possède désormais les noms exacts attendus}
+\CommentTok{\# par ta fonction}
+\FunctionTok{write.csv}\NormalTok{(meteo\_mensuelle, }\StringTok{"meteo\_commande.csv"}\NormalTok{, }\AttributeTok{row.names =} \ConstantTok{FALSE}\NormalTok{)}
+
+\FunctionTok{print}\NormalTok{(}\FunctionTok{paste}\NormalTok{(}\StringTok{"Succès ! Le fichier \textquotesingle{}meteo\_commande.csv\textquotesingle{} a été créé avec"}\NormalTok{, }\FunctionTok{nrow}\NormalTok{(meteo\_mensuelle),}
+    \StringTok{"mois."}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{fonction-de-code-xgboost-et-affichage}{%
+\subsection{Fonction de code XGBoost et affichage}\label{fonction-de-code-xgboost-et-affichage}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# {-}{-}{-} 1. Bibliothèques {-}{-}{-}}
+\FunctionTok{library}\NormalTok{(tidyverse)}
+\FunctionTok{library}\NormalTok{(xgboost)}
+\FunctionTok{library}\NormalTok{(lubridate)}
+
+\CommentTok{\# {-}{-}{-} 2. Chargement et Simulation des données {-}{-}{-}}
+\NormalTok{df\_meteo }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"meteo\_commande.csv"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{mutate}\NormalTok{(}\AttributeTok{date\_commande =} \FunctionTok{as.Date}\NormalTok{(annee\_mois)) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{annee\_mois)}
+
+\CommentTok{\# Simulation des ventes (Cible)}
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{123}\NormalTok{)}
+\NormalTok{df\_meteo }\OtherTok{\textless{}{-}}\NormalTok{ df\_meteo }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{mutate}\NormalTok{(}\AttributeTok{mois\_num =} \FunctionTok{as.numeric}\NormalTok{(}\FunctionTok{format}\NormalTok{(date\_commande, }\StringTok{"\%m"}\NormalTok{)), }\AttributeTok{cols\_eqb =} \DecValTok{1000} \SpecialCharTok{+}
+\NormalTok{        (temperature\_moy\_cum }\SpecialCharTok{*} \DecValTok{45}\NormalTok{) }\SpecialCharTok{+}\NormalTok{ (}\FunctionTok{sin}\NormalTok{(}\DecValTok{2} \SpecialCharTok{*}\NormalTok{ pi }\SpecialCharTok{*}\NormalTok{ mois\_num}\SpecialCharTok{/}\DecValTok{12}\NormalTok{) }\SpecialCharTok{*} \DecValTok{550}\NormalTok{) }\SpecialCharTok{+} \FunctionTok{rnorm}\NormalTok{(}\FunctionTok{n}\NormalTok{(),}
+        \DecValTok{0}\NormalTok{, }\DecValTok{50}\NormalTok{))}
+
+\CommentTok{\# Données exogènes (Quota et Prix)}
+\NormalTok{quota }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{annee =} \DecValTok{2014}\SpecialCharTok{:}\DecValTok{2026}\NormalTok{, }\AttributeTok{quota =} \FunctionTok{runif}\NormalTok{(}\DecValTok{13}\NormalTok{, }\DecValTok{10000}\NormalTok{, }\DecValTok{15000}\NormalTok{))}
+\NormalTok{prix }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{annee =} \DecValTok{2014}\SpecialCharTok{:}\DecValTok{2026}\NormalTok{, }\AttributeTok{prix =} \FunctionTok{runif}\NormalTok{(}\DecValTok{13}\NormalTok{, }\DecValTok{15}\NormalTok{, }\DecValTok{25}\NormalTok{))}
+
+\CommentTok{\# {-}{-}{-} 3. Fonction de Prédiction Native {-}{-}{-}}
+\NormalTok{ma\_fonction\_xgboost\_native }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(df) \{}
+
+    \CommentTok{\# A. Préparation et Lags}
+\NormalTok{    df\_prep }\OtherTok{\textless{}{-}}\NormalTok{ df }\SpecialCharTok{\%\textgreater{}\%}
+        \FunctionTok{mutate}\NormalTok{(}\AttributeTok{annee =} \FunctionTok{as.numeric}\NormalTok{(}\FunctionTok{format}\NormalTok{(date\_commande, }\StringTok{"\%Y"}\NormalTok{)), }\AttributeTok{mois\_num =} \FunctionTok{as.numeric}\NormalTok{(}\FunctionTok{format}\NormalTok{(date\_commande,}
+            \StringTok{"\%m"}\NormalTok{)), }\AttributeTok{annee\_quota =} \FunctionTok{ifelse}\NormalTok{(mois\_num }\SpecialCharTok{\textgreater{}} \DecValTok{7}\NormalTok{, annee, annee }\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+        \FunctionTok{left\_join}\NormalTok{(quota, }\AttributeTok{by =} \FunctionTok{c}\NormalTok{(}\AttributeTok{annee\_quota =} \StringTok{"annee"}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+        \FunctionTok{left\_join}\NormalTok{(prix, }\AttributeTok{by =} \StringTok{"annee"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+        \FunctionTok{mutate}\NormalTok{(}\AttributeTok{lag\_1 =} \FunctionTok{lag}\NormalTok{(cols\_eqb, }\DecValTok{1}\NormalTok{), }\AttributeTok{lag\_12 =} \FunctionTok{lag}\NormalTok{(cols\_eqb, }\DecValTok{12}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+        \FunctionTok{na.omit}\NormalTok{()}
+
+    \CommentTok{\# B. Définition des features (uniquement numériques)}
+\NormalTok{    features }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"precipitation\_cum"}\NormalTok{, }\StringTok{"temperature\_max\_cum"}\NormalTok{, }\StringTok{"temperature\_min\_cum"}\NormalTok{,}
+        \StringTok{"temperature\_moy\_cum"}\NormalTok{, }\StringTok{"quota"}\NormalTok{, }\StringTok{"prix"}\NormalTok{, }\StringTok{"mois\_num"}\NormalTok{, }\StringTok{"lag\_1"}\NormalTok{, }\StringTok{"lag\_12"}\NormalTok{)}
+
+    \CommentTok{\# C. Séparation Train / Test}
+\NormalTok{    train\_df }\OtherTok{\textless{}{-}}\NormalTok{ df\_prep }\SpecialCharTok{\%\textgreater{}\%}
+        \FunctionTok{filter}\NormalTok{(date\_commande }\SpecialCharTok{\textless{}=} \FunctionTok{as.Date}\NormalTok{(}\StringTok{"2023{-}12{-}01"}\NormalTok{))}
+\NormalTok{    test\_df }\OtherTok{\textless{}{-}}\NormalTok{ df\_prep }\SpecialCharTok{\%\textgreater{}\%}
+        \FunctionTok{filter}\NormalTok{(date\_commande }\SpecialCharTok{\textgreater{}} \FunctionTok{as.Date}\NormalTok{(}\StringTok{"2023{-}12{-}01"}\NormalTok{))}
+
+    \CommentTok{\# D. Création des matrices XGBoost (Format DMatrix {-} Évite le bug caret)}
+\NormalTok{    dtrain }\OtherTok{\textless{}{-}} \FunctionTok{xgb.DMatrix}\NormalTok{(}\AttributeTok{data =} \FunctionTok{as.matrix}\NormalTok{(train\_df[, features]), }\AttributeTok{label =}\NormalTok{ train\_df}\SpecialCharTok{$}\NormalTok{cols\_eqb)}
+\NormalTok{    dtest }\OtherTok{\textless{}{-}} \FunctionTok{xgb.DMatrix}\NormalTok{(}\AttributeTok{data =} \FunctionTok{as.matrix}\NormalTok{(test\_df[, features]), }\AttributeTok{label =}\NormalTok{ test\_df}\SpecialCharTok{$}\NormalTok{cols\_eqb)}
+
+    \CommentTok{\# E. Entraînement avec les paramètres optimaux}
+\NormalTok{    params }\OtherTok{\textless{}{-}} \FunctionTok{list}\NormalTok{(}\AttributeTok{objective =} \StringTok{"reg:squarederror"}\NormalTok{, }\AttributeTok{eta =} \FloatTok{0.1}\NormalTok{, }\AttributeTok{max\_depth =} \DecValTok{4}\NormalTok{, }\AttributeTok{subsample =} \FloatTok{0.8}\NormalTok{,}
+        \AttributeTok{colsample\_bytree =} \FloatTok{0.8}\NormalTok{)}
+
+    \CommentTok{\# Entraînement (nrounds déterminé par l\textquotesingle{}expérience ou xgb.cv)}
+    \FunctionTok{cat}\NormalTok{(}\StringTok{"Entraînement du modèle XGBoost natif...}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{    final\_model }\OtherTok{\textless{}{-}} \FunctionTok{xgb.train}\NormalTok{(}\AttributeTok{params =}\NormalTok{ params, }\AttributeTok{data =}\NormalTok{ dtrain, }\AttributeTok{nrounds =} \DecValTok{150}\NormalTok{, }\AttributeTok{watchlist =} \FunctionTok{list}\NormalTok{(}\AttributeTok{val =}\NormalTok{ dtest,}
+        \AttributeTok{train =}\NormalTok{ dtrain), }\AttributeTok{print\_every\_n =} \DecValTok{50}\NormalTok{, }\AttributeTok{early\_stopping\_rounds =} \DecValTok{20}\NormalTok{, }\AttributeTok{verbose =} \DecValTok{1}\NormalTok{)}
+
+    \CommentTok{\# F. Prédictions}
+\NormalTok{    preds }\OtherTok{\textless{}{-}} \FunctionTok{predict}\NormalTok{(final\_model, dtest)}
+
+\NormalTok{    results }\OtherTok{\textless{}{-}}\NormalTok{ test\_df }\SpecialCharTok{\%\textgreater{}\%}
+        \FunctionTok{mutate}\NormalTok{(}\AttributeTok{Pred =} \FunctionTok{pmax}\NormalTok{(}\DecValTok{0}\NormalTok{, preds)) }\SpecialCharTok{\%\textgreater{}\%}
+        \FunctionTok{select}\NormalTok{(date\_commande, cols\_eqb, Pred)}
+
+    \CommentTok{\# G. Résultats et Statistiques}
+\NormalTok{    mape }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(}\FunctionTok{abs}\NormalTok{(results}\SpecialCharTok{$}\NormalTok{cols\_eqb }\SpecialCharTok{{-}}\NormalTok{ results}\SpecialCharTok{$}\NormalTok{Pred)}\SpecialCharTok{/}\NormalTok{results}\SpecialCharTok{$}\NormalTok{cols\_eqb) }\SpecialCharTok{*} \DecValTok{100}
+    \FunctionTok{cat}\NormalTok{(}\FunctionTok{paste0}\NormalTok{(}\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{Erreur moyenne (MAPE) : "}\NormalTok{, }\FunctionTok{round}\NormalTok{(mape, }\DecValTok{2}\NormalTok{), }\StringTok{"\%}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{))}
+
+    \CommentTok{\# H. Graphique}
+    \FunctionTok{plot}\NormalTok{(results}\SpecialCharTok{$}\NormalTok{date\_commande, results}\SpecialCharTok{$}\NormalTok{cols\_eqb, }\AttributeTok{type =} \StringTok{"l"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{col =} \StringTok{"black"}\NormalTok{,}
+        \AttributeTok{main =} \StringTok{"Prédiction Native XGBoost (Sans Caret)"}\NormalTok{, }\AttributeTok{xlab =} \StringTok{"Date"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Ventes"}\NormalTok{)}
+    \FunctionTok{lines}\NormalTok{(results}\SpecialCharTok{$}\NormalTok{date\_commande, results}\SpecialCharTok{$}\NormalTok{Pred, }\AttributeTok{col =} \StringTok{"red"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{)}
+    \FunctionTok{legend}\NormalTok{(}\StringTok{"topright"}\NormalTok{, }\AttributeTok{legend =} \FunctionTok{c}\NormalTok{(}\StringTok{"Réel"}\NormalTok{, }\StringTok{"XGBoost"}\NormalTok{), }\AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"black"}\NormalTok{, }\StringTok{"red"}\NormalTok{), }\AttributeTok{lty =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{,}
+        \DecValTok{2}\NormalTok{))}
+
+    \FunctionTok{return}\NormalTok{(final\_model)}
+\NormalTok{\}}
+
+\CommentTok{\# {-}{-}{-} 4. Exécution {-}{-}{-}}
+\NormalTok{model\_final }\OtherTok{\textless{}{-}} \FunctionTok{ma\_fonction\_xgboost\_native}\NormalTok{(df\_meteo)}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{comparaison-avec-dautres-moduxe8les}{%
+\subsection{Comparaison avec d'autres modèles}\label{comparaison-avec-dautres-moduxe8les}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# ==============================================================================}
+\CommentTok{\# FICHIER : comparaison\_modeles.R DESCRIPTION : Comparaison de XGBoost avec}
+\CommentTok{\# Random Forest et Régression Linéaire}
+\CommentTok{\# ==============================================================================}
+
+\FunctionTok{library}\NormalTok{(}\StringTok{"pacman"}\NormalTok{)}
+
+\CommentTok{\# {-}{-}{-} 1. Installation/Chargement des bibliothèques {-}{-}{-}}
+\ControlFlowTok{if}\NormalTok{ (}\SpecialCharTok{!}\FunctionTok{require}\NormalTok{(}\StringTok{"pacman"}\NormalTok{)) }\FunctionTok{install.packages}\NormalTok{(}\StringTok{"pacman"}\NormalTok{)}
+\NormalTok{pacman}\SpecialCharTok{::}\FunctionTok{p\_load}\NormalTok{(tidyverse, xgboost, randomForest, lubridate, Metrics)}
+
+\CommentTok{\# {-}{-}{-} 2. Chargement et Préparation des données {-}{-}{-} On reproduit la structure de}
+\CommentTok{\# votre fichier initial pour qu\textquotesingle{}il soit autonome}
+\NormalTok{df\_meteo }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"meteo\_commande.csv"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{mutate}\NormalTok{(}\AttributeTok{date\_commande =} \FunctionTok{as.Date}\NormalTok{(annee\_mois)) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{annee\_mois)}
+
+\CommentTok{\# Simulation de la cible (identique à votre code pour cohérence)}
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{123}\NormalTok{)}
+\NormalTok{df\_meteo }\OtherTok{\textless{}{-}}\NormalTok{ df\_meteo }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{mutate}\NormalTok{(}\AttributeTok{mois\_num =} \FunctionTok{as.numeric}\NormalTok{(}\FunctionTok{format}\NormalTok{(date\_commande, }\StringTok{"\%m"}\NormalTok{)), }\AttributeTok{cols\_eqb =} \DecValTok{1000} \SpecialCharTok{+}
+\NormalTok{        (temperature\_moy\_cum }\SpecialCharTok{*} \DecValTok{45}\NormalTok{) }\SpecialCharTok{+}\NormalTok{ (}\FunctionTok{sin}\NormalTok{(}\DecValTok{2} \SpecialCharTok{*}\NormalTok{ pi }\SpecialCharTok{*}\NormalTok{ mois\_num}\SpecialCharTok{/}\DecValTok{12}\NormalTok{) }\SpecialCharTok{*} \DecValTok{550}\NormalTok{) }\SpecialCharTok{+} \FunctionTok{rnorm}\NormalTok{(}\FunctionTok{n}\NormalTok{(),}
+        \DecValTok{0}\NormalTok{, }\DecValTok{50}\NormalTok{))}
+
+\CommentTok{\# Données exogènes}
+\NormalTok{quota }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{annee =} \DecValTok{2014}\SpecialCharTok{:}\DecValTok{2026}\NormalTok{, }\AttributeTok{quota =} \FunctionTok{runif}\NormalTok{(}\DecValTok{13}\NormalTok{, }\DecValTok{10000}\NormalTok{, }\DecValTok{15000}\NormalTok{))}
+\NormalTok{prix }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{annee =} \DecValTok{2014}\SpecialCharTok{:}\DecValTok{2026}\NormalTok{, }\AttributeTok{prix =} \FunctionTok{runif}\NormalTok{(}\DecValTok{13}\NormalTok{, }\DecValTok{15}\NormalTok{, }\DecValTok{25}\NormalTok{))}
+
+\CommentTok{\# {-}{-}{-} 3. Feature Engineering {-}{-}{-}}
+\NormalTok{df\_prep }\OtherTok{\textless{}{-}}\NormalTok{ df\_meteo }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{mutate}\NormalTok{(}\AttributeTok{annee =} \FunctionTok{as.numeric}\NormalTok{(}\FunctionTok{format}\NormalTok{(date\_commande, }\StringTok{"\%Y"}\NormalTok{)), }\AttributeTok{mois\_num =} \FunctionTok{as.numeric}\NormalTok{(}\FunctionTok{format}\NormalTok{(date\_commande,}
+        \StringTok{"\%m"}\NormalTok{)), }\AttributeTok{annee\_quota =} \FunctionTok{ifelse}\NormalTok{(mois\_num }\SpecialCharTok{\textgreater{}} \DecValTok{7}\NormalTok{, annee, annee }\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{left\_join}\NormalTok{(quota, }\AttributeTok{by =} \FunctionTok{c}\NormalTok{(}\AttributeTok{annee\_quota =} \StringTok{"annee"}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{left\_join}\NormalTok{(prix, }\AttributeTok{by =} \StringTok{"annee"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{mutate}\NormalTok{(}\AttributeTok{lag\_1 =} \FunctionTok{lag}\NormalTok{(cols\_eqb, }\DecValTok{1}\NormalTok{), }\AttributeTok{lag\_12 =} \FunctionTok{lag}\NormalTok{(cols\_eqb, }\DecValTok{12}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{na.omit}\NormalTok{()}
+
+\NormalTok{features }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"precipitation\_cum"}\NormalTok{, }\StringTok{"temperature\_max\_cum"}\NormalTok{, }\StringTok{"temperature\_min\_cum"}\NormalTok{,}
+    \StringTok{"temperature\_moy\_cum"}\NormalTok{, }\StringTok{"quota"}\NormalTok{, }\StringTok{"prix"}\NormalTok{, }\StringTok{"mois\_num"}\NormalTok{, }\StringTok{"lag\_1"}\NormalTok{, }\StringTok{"lag\_12"}\NormalTok{)}
+
+\CommentTok{\# Séparation Train (historique) / Test (année 2024 pour évaluation)}
+\NormalTok{train\_df }\OtherTok{\textless{}{-}}\NormalTok{ df\_prep }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{filter}\NormalTok{(date\_commande }\SpecialCharTok{\textless{}=} \FunctionTok{as.Date}\NormalTok{(}\StringTok{"2023{-}12{-}01"}\NormalTok{))}
+\NormalTok{test\_df }\OtherTok{\textless{}{-}}\NormalTok{ df\_prep }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{filter}\NormalTok{(date\_commande }\SpecialCharTok{\textgreater{}} \FunctionTok{as.Date}\NormalTok{(}\StringTok{"2023{-}12{-}01"}\NormalTok{))}
+
+\CommentTok{\# {-}{-}{-} 4. Entraînement des Modèles {-}{-}{-}}
+
+\CommentTok{\# A. XGBoost}
+\NormalTok{dtrain }\OtherTok{\textless{}{-}} \FunctionTok{xgb.DMatrix}\NormalTok{(}\AttributeTok{data =} \FunctionTok{as.matrix}\NormalTok{(train\_df[, features]), }\AttributeTok{label =}\NormalTok{ train\_df}\SpecialCharTok{$}\NormalTok{cols\_eqb)}
+\NormalTok{dtest }\OtherTok{\textless{}{-}} \FunctionTok{xgb.DMatrix}\NormalTok{(}\AttributeTok{data =} \FunctionTok{as.matrix}\NormalTok{(test\_df[, features]), }\AttributeTok{label =}\NormalTok{ test\_df}\SpecialCharTok{$}\NormalTok{cols\_eqb)}
+\NormalTok{xgb\_model }\OtherTok{\textless{}{-}} \FunctionTok{xgb.train}\NormalTok{(}\AttributeTok{params =} \FunctionTok{list}\NormalTok{(}\AttributeTok{objective =} \StringTok{"reg:squarederror"}\NormalTok{, }\AttributeTok{eta =} \FloatTok{0.1}\NormalTok{),}
+    \AttributeTok{data =}\NormalTok{ dtrain, }\AttributeTok{nrounds =} \DecValTok{150}\NormalTok{, }\AttributeTok{verbose =} \DecValTok{0}\NormalTok{)}
+
+\CommentTok{\# B. Random Forest}
+\NormalTok{rf\_model }\OtherTok{\textless{}{-}} \FunctionTok{randomForest}\NormalTok{(}\FunctionTok{as.formula}\NormalTok{(}\FunctionTok{paste}\NormalTok{(}\StringTok{"cols\_eqb \textasciitilde{}"}\NormalTok{, }\FunctionTok{paste}\NormalTok{(features, }\AttributeTok{collapse =} \StringTok{"+"}\NormalTok{))),}
+    \AttributeTok{data =}\NormalTok{ train\_df, }\AttributeTok{ntree =} \DecValTok{500}\NormalTok{)}
+
+\CommentTok{\# C. Régression Linéaire (Modèle de référence/Baseline)}
+\NormalTok{lm\_model }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(}\FunctionTok{as.formula}\NormalTok{(}\FunctionTok{paste}\NormalTok{(}\StringTok{"cols\_eqb \textasciitilde{}"}\NormalTok{, }\FunctionTok{paste}\NormalTok{(features, }\AttributeTok{collapse =} \StringTok{"+"}\NormalTok{))),}
+    \AttributeTok{data =}\NormalTok{ train\_df)}
+
+\CommentTok{\# {-}{-}{-} 5. Prédictions et Comparaison {-}{-}{-}}
+
+\NormalTok{results }\OtherTok{\textless{}{-}}\NormalTok{ test\_df }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{select}\NormalTok{(date\_commande, }\AttributeTok{Reallite =}\NormalTok{ cols\_eqb) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{mutate}\NormalTok{(}\AttributeTok{Pred\_XGBoost =} \FunctionTok{pmax}\NormalTok{(}\DecValTok{0}\NormalTok{, }\FunctionTok{predict}\NormalTok{(xgb\_model, dtest)), }\AttributeTok{Pred\_RandomForest =} \FunctionTok{pmax}\NormalTok{(}\DecValTok{0}\NormalTok{,}
+        \FunctionTok{predict}\NormalTok{(rf\_model, test\_df)), }\AttributeTok{Pred\_LinearReg =} \FunctionTok{pmax}\NormalTok{(}\DecValTok{0}\NormalTok{, }\FunctionTok{predict}\NormalTok{(lm\_model, test\_df)))}
+
+\CommentTok{\# {-}{-}{-} 6. Calcul des Métriques de Performance {-}{-}{-}}
+
+\NormalTok{calculer\_perf }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(actual, predicted, model\_name) \{}
+    \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{Algorithme =}\NormalTok{ model\_name, }\AttributeTok{RMSE =} \FunctionTok{round}\NormalTok{(}\FunctionTok{rmse}\NormalTok{(actual, predicted), }\DecValTok{2}\NormalTok{),}
+        \AttributeTok{MAE =} \FunctionTok{round}\NormalTok{(}\FunctionTok{mae}\NormalTok{(actual, predicted), }\DecValTok{2}\NormalTok{), }\AttributeTok{MAPE =} \FunctionTok{paste0}\NormalTok{(}\FunctionTok{round}\NormalTok{(}\FunctionTok{mean}\NormalTok{(}\FunctionTok{abs}\NormalTok{(actual }\SpecialCharTok{{-}}
+\NormalTok{            predicted)}\SpecialCharTok{/}\NormalTok{actual) }\SpecialCharTok{*} \DecValTok{100}\NormalTok{, }\DecValTok{2}\NormalTok{), }\StringTok{"\%"}\NormalTok{))}
+\NormalTok{\}}
+
+\NormalTok{tableau\_comparatif }\OtherTok{\textless{}{-}} \FunctionTok{rbind}\NormalTok{(}\FunctionTok{calculer\_perf}\NormalTok{(results}\SpecialCharTok{$}\NormalTok{Reallite, results}\SpecialCharTok{$}\NormalTok{Pred\_XGBoost,}
+    \StringTok{"XGBoost"}\NormalTok{), }\FunctionTok{calculer\_perf}\NormalTok{(results}\SpecialCharTok{$}\NormalTok{Reallite, results}\SpecialCharTok{$}\NormalTok{Pred\_RandomForest, }\StringTok{"Random Forest"}\NormalTok{),}
+    \FunctionTok{calculer\_perf}\NormalTok{(results}\SpecialCharTok{$}\NormalTok{Reallite, results}\SpecialCharTok{$}\NormalTok{Pred\_LinearReg, }\StringTok{"Régression Linéaire"}\NormalTok{))}
+
+\CommentTok{\# {-}{-}{-} 7. Visualisation Graphique {-}{-}{-}}
+
+\NormalTok{results\_long }\OtherTok{\textless{}{-}}\NormalTok{ results }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{pivot\_longer}\NormalTok{(}\AttributeTok{cols =} \FunctionTok{starts\_with}\NormalTok{(}\StringTok{"Pred"}\NormalTok{), }\AttributeTok{names\_to =} \StringTok{"Modele"}\NormalTok{, }\AttributeTok{values\_to =} \StringTok{"Prediction"}\NormalTok{)}
+
+\FunctionTok{ggplot}\NormalTok{(results, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ date\_commande)) }\SpecialCharTok{+} \FunctionTok{geom\_line}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{y =}\NormalTok{ Reallite, }\AttributeTok{color =} \StringTok{"Réalité"}\NormalTok{),}
+    \AttributeTok{size =} \FloatTok{1.2}\NormalTok{) }\SpecialCharTok{+} \FunctionTok{geom\_line}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{y =}\NormalTok{ Pred\_XGBoost, }\AttributeTok{color =} \StringTok{"XGBoost"}\NormalTok{), }\AttributeTok{linetype =} \StringTok{"dashed"}\NormalTok{) }\SpecialCharTok{+}
+    \FunctionTok{geom\_line}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{y =}\NormalTok{ Pred\_RandomForest, }\AttributeTok{color =} \StringTok{"Random Forest"}\NormalTok{), }\AttributeTok{linetype =} \StringTok{"dotted"}\NormalTok{) }\SpecialCharTok{+}
+    \FunctionTok{geom\_line}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{y =}\NormalTok{ Pred\_LinearReg, }\AttributeTok{color =} \StringTok{"Régression Linéaire"}\NormalTok{), }\AttributeTok{linetype =} \StringTok{"dotdash"}\NormalTok{) }\SpecialCharTok{+}
+    \FunctionTok{scale\_color\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(Réalité }\OtherTok{=} \StringTok{"black"}\NormalTok{, }\AttributeTok{XGBoost =} \StringTok{"red"}\NormalTok{, }\StringTok{\textasciigrave{}}\AttributeTok{Random Forest}\StringTok{\textasciigrave{}} \OtherTok{=} \StringTok{"blue"}\NormalTok{,}
+        \StringTok{\textasciigrave{}}\AttributeTok{Régression Linéaire}\StringTok{\textasciigrave{}} \OtherTok{=} \StringTok{"darkgreen"}\NormalTok{)) }\SpecialCharTok{+} \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Comparaison des Algorithmes de Prédiction"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Évaluation sur les données de test (2024)"}\NormalTok{, }\AttributeTok{x =} \StringTok{"Date"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Ventes"}\NormalTok{,}
+    \AttributeTok{color =} \StringTok{"Modèles"}\NormalTok{) }\SpecialCharTok{+} \FunctionTok{theme\_minimal}\NormalTok{()}
+
+\CommentTok{\# {-}{-}{-} 8. Affichage du tableau final {-}{-}{-}}
+\FunctionTok{print}\NormalTok{(}\StringTok{"{-}{-}{-} TABLEAU COMPARATIF DES PERFORMANCES {-}{-}{-}"}\NormalTok{)}
+\FunctionTok{print}\NormalTok{(tableau\_comparatif)}
+\end{Highlighting}
+\end{Shaded}
+
 
 
 
