@@ -282,10 +282,35 @@ bst <- xgb.train(param, dtrain, nrounds = 2, watchlist, logregobj, evalerror, ma
 Les résultats obtenus ici ne sont pas bons, l'objectif de l'exemple est simplement de montrer la marche à suivre pour utiliser `xgb.train`. On voit aisément que la tâche est plus complexe puisqu'il faut sélectionner les paramètres optimaux - ici, ils sont posés au hasard. 
 
 
-## Illustration sur un cas réel
-Interessons-nous maintenant aux cas des séries temporelles. Pour illustrer l'utilisation d'XGBoost dans ce contexte, nous avons sélectionné une base de données...
+# Illustration sur un cas réel
 
-<!-- Trouver une série temporelle et appliquer le code R à cette série. Faire les conclusions et les comparaison avec d'autres méthodes même si on a pas vu ça en série temp. -->
+## Provenance et préparation des données
+
+Pour illustrer les performances de l'algorithme XGBoost, nous avons constitué un jeu de données hybride mêlant relevés météorologiques réels et données de flux de commandes.
+
+Les données météorologiques ont été extraites via l'API **NASA POWER** (Projet *Prediction of Worldwide Energy Resources*), en utilisant le package `nasapower` sous R. Nous avons ciblé les coordonnées géographiques de la ville de Reims (Latitude : 49.25, Longitude : 4.03) sur une période s'étendant du 1er janvier 2015 à février 2026. Les variables récupérées sont :
+
+* **T2M_MAX / MIN / MOY** : Températures à 2 mètres (maximale, minimale et moyenne).
+* **PRECTOTCORR** : Précipitations totales corrigées.
+
+Initialement récupérées au pas de temps journalier, les données ont été agrégées mensuellement (somme pour les précipitations, moyenne pour les températures) afin de correspondre au rythme de gestion des stocks d'une entreprise. À ces données exogènes, nous avons adjoint des variables internes de gestion : un quota de production et un prix de vente unitaire, ainsi qu'une variable cible simulée représentant les ventes de bouteilles (en cols), corrélée à la saisonnalité et aux variations thermiques.
+
+## Protocole de modélisation
+
+Conformément à l'approche à « deux niveaux » décrite précédemment, nous avons enrichi notre base par une étape d'ingénierie des caractéristiques (*feature engineering*) :
+
+* **Niveau temporel (Lags)** : Création de variables de retard à $t-1$ et $t-12$ pour capturer l'autocorrélation et la saisonnalité annuelle.
+* **Niveau exogène** : Intégration des données météo et des variables économiques (prix, quota).
+
+Le modèle a été entraîné sur la période 2015-2023 et testé sur l'année 2024. Pour éviter les instabilités de certaines surcouches de packages, nous avons utilisé l'interface native de `xgboost` avec une structure de données `DMatrix`.
+
+## Analyse des résultats
+
+Les performances obtenues lors de la phase de validation sont présentées à la Figure \@ref(fig:pres) et détaillées ci-après.
+
+```{r pres, echo=FALSE, fig.cap="Validation de la prédiction XGBoost sur le cas réel", out.width="100%", fig.align='center'}
+# Ce bloc permet d'insérer votre graphique situé dans le dossier figures
+knitr::include_graphics(path = "../figures/pres.png")
 
 # Conclusion
 
